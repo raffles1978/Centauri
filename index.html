@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cislunar Pilot-Field Explorer — 2D Prototype</title>
+<title>Cislunar Pilot-Field Explorer — 2D Prototype v2</title>
 <style>
   :root {
     --bg: #ffffff; --panel: #f6f8fb; --border: #d6dce5; --text: #1f2933; --muted: #5b6775;
@@ -52,12 +52,14 @@
   }
   .note { color: var(--muted); font-size: 0.9rem; margin-top: 10px; }
   .foot { color: var(--muted); font-size: 0.82rem; margin-top: 18px; border-top: 1px solid var(--border); padding-top: 8px; }
+  .lbl { color: var(--muted); font-size: 0.9rem; min-width: 78px; }
+  .readout div + div { margin-top: 2px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Cislunar Pilot-Field Explorer</h1>
-  <p class="sub">2D Earth–Moon co-rotating frame. Test masses read a precomputed 128 × 128 pilot-field; the dashed path is the direct (exact) reference.</p>
+  <h1>Cislunar Pilot-Field Explorer <span style="color:var(--muted);font-weight:normal">v2</span></h1>
+  <p class="sub">2D Earth–Moon co-rotating frame. Compare a precomputed 128 × 128 pilot-field (uniform v1 grid, or analytical Earth–Moon core + residual grid) with direct evaluation, using fixed RK4 or adaptive RK45; the dashed path is the direct (exact) reference.</p>
 
   <div class="row" role="group" aria-label="Presets">
     <div class="seg" id="presets">
@@ -65,6 +67,24 @@
       <button type="button" data-preset="transfer" aria-pressed="false">Lunar Transfer</button>
       <button type="button" data-preset="train" aria-pressed="false">Satellite Train</button>
       <button type="button" data-preset="l1" aria-pressed="false">L1 Gateway</button>
+      <button type="button" data-preset="flyby" aria-pressed="false">Close Lunar Flyby</button>
+    </div>
+  </div>
+
+  <div class="row" role="group" aria-label="Field mode">
+    <span class="lbl">Field mode</span>
+    <div class="seg" id="modes">
+      <button type="button" data-mode="residual" aria-pressed="true">Analytical core + residual</button>
+      <button type="button" data-mode="uniform" aria-pressed="false">Uniform grid (v1)</button>
+      <button type="button" data-mode="direct" aria-pressed="false">Direct</button>
+    </div>
+  </div>
+
+  <div class="row" role="group" aria-label="Integrator">
+    <span class="lbl">Integrator</span>
+    <div class="seg" id="integrators">
+      <button type="button" data-integ="rk45" aria-pressed="false">Adaptive RK45</button>
+      <button type="button" data-integ="rk4" aria-pressed="true">Fixed RK4</button>
     </div>
   </div>
 
@@ -73,7 +93,7 @@
   </div>
 
   <div class="legend">
-    <span><span class="key"></span>Pilot-field (grid L = 128)</span>
+    <span><span class="key"></span><span id="legendMain">Analytical core + residual grid (L = 128)</span></span>
     <span><span class="key dashed"></span>Direct reference</span>
   </div>
 
@@ -84,9 +104,9 @@
     <label class="tog"><input type="checkbox" id="overlay" checked> Direct-reference overlay</label>
   </div>
 
-  <div class="readout" id="readout" aria-live="off">t = 0.00 TU</div>
-  <p class="note">Tap or click anywhere to drop a test mass, released at rest in the rotating frame (up to 40 bodies). Switching the Sun on or off restarts the direct reference from each body's current state.</p>
-  <p class="foot">Centauri Foundation — 2D cislunar pilot-field prototype. Planar circular restricted three-body problem, dimensionless units (Earth–Moon distance = 1, period 2π). Self-contained HTML: no external libraries.</p>
+  <div class="readout" id="readout" aria-live="off"><div>t = 0.00 TU</div></div>
+  <p class="note">Tap or click anywhere to drop a test mass, released at rest in the rotating frame (up to 40 bodies). Switching the Sun on or off restarts the direct reference from each body's current state. The Jacobi constant C<sub>J</sub> = 2U − v² is conserved in the pure CR3BP (Sun off), so its drift |ΔC<sub>J</sub>| measures numerical error; with the Sun on, C<sub>J</sub> changes physically. Adaptive RK45 uses rtol 1e-7, atol 1e-9, minimum step 1e-6.</p>
+  <p class="foot">Centauri Foundation — 2D cislunar pilot-field prototype v2. Planar circular restricted three-body problem, dimensionless units (Earth–Moon distance = 1, period 2π). Self-contained HTML: no external libraries.</p>
 </div>
 
 <script>
@@ -143,8 +163,24 @@
     return 0.5 * (x * x + y * y) + (1 - MU) / r1 + MU / r2;
   }
 
-  function Field(sun) {
+  // residual = full background minus the singular Earth + Moon gravity (smooth: centrifugal + Sun)
+  function residualBg(x, y, t, sun) {
+    var g = directBg(x, y, t, sun);
+    var dx1 = x + MU, dx2 = x - 1 + MU;
+    var r1 = Math.sqrt(dx1 * dx1 + y * y), r2 = Math.sqrt(dx2 * dx2 + y * y);
+    return [g[0] + ((1 - MU) * dx1) / (r1 * r1 * r1) + (MU * dx2) / (r2 * r2 * r2),
+            g[1] + ((1 - MU) * y) / (r1 * r1 * r1) + (MU * y) / (r2 * r2 * r2)];
+  }
+  function coreAccel(x, y) {
+    var dx1 = x + MU, dx2 = x - 1 + MU;
+    var r1 = Math.sqrt(dx1 * dx1 + y * y), r2 = Math.sqrt(dx2 * dx2 + y * y);
+    return [-((1 - MU) * dx1) / (r1 * r1 * r1) - (MU * dx2) / (r2 * r2 * r2),
+            -((1 - MU) * y) / (r1 * r1 * r1) - (MU * y) / (r2 * r2 * r2)];
+  }
+
+  function Field(sun, residual) {
     this.sun = sun;
+    this.residual = !!residual;
     this.S = sun ? SLICES : 1;
     this.h = (2 * W) / (FL - 1);
     this.ax = [];
@@ -157,7 +193,7 @@
         var y = -W + j * this.h;
         for (var i = 0; i < FL; i++) {
           var x = -W + i * this.h;
-          var g = directBg(x, y, t, sun);
+          var g = this.residual ? residualBg(x, y, t, sun) : directBg(x, y, t, sun);
           A[j * FL + i] = g[0];
           B[j * FL + i] = g[1];
         }
@@ -188,6 +224,17 @@
     ];
   };
 
+  // acceleration for the selected field mode
+  function modeAccel(x, y, t) {
+    if (mode === "direct") return directBg(x, y, t, sim.sun);
+    var g = sim.field.accel(x, y, t);
+    if (mode === "uniform") return g;
+    var inside = x >= -W && x <= W && y >= -W && y <= W;
+    var r = inside ? g : residualBg(x, y, t, sim.sun);  // smooth residual: analytic outside the grid
+    var c = coreAccel(x, y);
+    return [c[0] + r[0], c[1] + r[1]];
+  }
+
   function rk4(f, s, t, dt) {
     function d(q, tt) {
       var g = f(q[0], q[1], tt);
@@ -206,6 +253,71 @@
     ];
   }
 
+  // Dormand-Prince RK5(4), one adaptive step with error estimate; returns [state5, errNorm]
+  var DPA = [[0.2], [3 / 40, 9 / 40], [44 / 45, -56 / 15, 32 / 9],
+             [19372 / 6561, -25360 / 2187, 64448 / 6561, -212 / 729],
+             [9017 / 3168, -355 / 33, 46732 / 5247, 49 / 176, -5103 / 18656],
+             [35 / 384, 0, 500 / 1113, 125 / 192, -2187 / 6784, 11 / 84]];
+  var DPC = [0.2, 0.3, 0.8, 8 / 9, 1, 1];
+  var DPE = [35 / 384 - 5179 / 57600, 0, 500 / 1113 - 7571 / 16695, 125 / 192 - 393 / 640,
+             -2187 / 6784 + 92097 / 339200, 11 / 84 - 187 / 2100, -1 / 40];
+  var RTOL = 1e-7, ATOL = 1e-9, MIN_DT = 1e-6;
+
+  function deriv(f, q, t) {
+    var g = f(q[0], q[1], t);
+    return [q[2], q[3], g[0] + 2 * q[3], g[1] - 2 * q[2]];
+  }
+  function dpStep(f, s, t, h) {
+    var k = [deriv(f, s, t)], i, j, q;
+    for (i = 0; i < DPA.length; i++) {
+      q = [s[0], s[1], s[2], s[3]];
+      for (j = 0; j < DPA[i].length; j++) for (var c = 0; c < 4; c++) q[c] += h * DPA[i][j] * k[j][c];
+      k.push(deriv(f, q, t + DPC[i] * h));
+    }
+    var s5 = [s[0], s[1], s[2], s[3]], err = [0, 0, 0, 0];
+    for (j = 0; j < 6; j++) for (c = 0; c < 4; c++) {
+      s5[c] += h * DPA[5][j] * k[j][c];
+      err[c] += h * DPE[j] * k[j][c];
+    }
+    for (c = 0; c < 4; c++) err[c] += h * DPE[6] * k[6][c];
+    var sum = 0;
+    for (c = 0; c < 4; c++) { var sc = ATOL + RTOL * Math.max(Math.abs(s[c]), Math.abs(s5[c])); sum += (err[c] / sc) * (err[c] / sc); }
+    return [s5, Math.sqrt(sum / 4)];
+  }
+  // advance one body from t to tTarget adaptively; b carries its own step guess b.h and counters
+  function rk45Advance(f, b, t, tTarget) {
+    var s = [b.x, b.y, b.vx, b.vy];
+    var guard = 0;
+    if (!b.h) b.h = DT;
+    while (t < tTarget - 1e-14 && guard++ < 2000) {
+      var hUse = Math.min(b.h, tTarget - t);
+      var r = dpStep(f, s, t, hUse), s5 = r[0], en = r[1];
+      var accepted = en <= 1 || hUse <= MIN_DT;
+      if (accepted) {
+        t += hUse; s = s5;
+        b.accepted = (b.accepted || 0) + 1;
+        b.hLast = hUse;
+        if (isFinite(s[0]) && isFinite(s[1])) { b.tx.push(s[0]); b.ty.push(s[1]); }
+        if (b.tx.length > MAX_TRACE) { b.tx.shift(); b.ty.shift(); }
+        trackJacobi(b, s);
+      } else {
+        b.rejected = (b.rejected || 0) + 1;
+      }
+      var fac = en === 0 ? 5 : Math.min(5, Math.max(0.2, 0.9 * Math.pow(en, -0.2)));
+      var shortened = hUse < b.h * (1 - 1e-12);
+      if (!(shortened && accepted && fac > 1)) b.h = Math.max(hUse * fac, MIN_DT);
+    }
+    b.x = s[0]; b.y = s[1]; b.vx = s[2]; b.vy = s[3];
+  }
+  function jacobiOf(s) {
+    return 2 * potential(s[0], s[1]) - (s[2] * s[2] + s[3] * s[3]);
+  }
+  function trackJacobi(b, s) {
+    if (b.cj0 === undefined) b.cj0 = jacobiOf(s);
+    var d = Math.abs(jacobiOf(s) - b.cj0);
+    if (isFinite(d)) b.cjMax = Math.max(b.cjMax || 0, d);
+  }
+
   function earthOrbit(r, theta) {
     var v = Math.sqrt((1 - MU) / r);
     var x = -MU + r * Math.cos(theta), y = r * Math.sin(theta);
@@ -222,6 +334,7 @@
       var x = -MU - re;
       return [[x, 0, 0, -vinj - x]];
     }
+    if (p === "flyby") return [[0.75, 0.06, 0.5, 0.3]];  // passes ~0.019 LU from the Moon
     if (p === "train") {
       var out = [];
       for (var i = 0; i < 12; i++) out.push(earthOrbit(0.3, (i * 2 * Math.PI) / 12));
@@ -240,8 +353,13 @@
   var sunBox = document.getElementById("sun");
   var overlayBox = document.getElementById("overlay");
   var presetBtns = Array.prototype.slice.call(document.querySelectorAll("#presets button"));
+  var modeBtns = Array.prototype.slice.call(document.querySelectorAll("#modes button"));
+  var integBtns = Array.prototype.slice.call(document.querySelectorAll("#integrators button"));
+  var legendMain = document.getElementById("legendMain");
 
   var preset = "l4";
+  var mode = "residual";    // residual | uniform | direct
+  var integ = "rk4";        // rk4 | rk45
   var playing = true;
   var sun = false;
   var overlay = true;
@@ -251,14 +369,30 @@
 
   function makeBodies(p) {
     return presetStates(p).map(function (s) {
-      return { x: s[0], y: s[1], vx: s[2], vy: s[3], tx: [s[0]], ty: [s[1]] };
+      var b = { x: s[0], y: s[1], vx: s[2], vy: s[3], tx: [s[0]], ty: [s[1]] };
+      b.cj0 = jacobiOf(s); b.cjMax = 0; b.accepted = 0; b.rejected = 0; b.h = 0; b.hLast = 0;
+      return b;
     });
   }
+  function rebuildField() {
+    sim.field = new Field(sun, mode === "residual");
+    sim.sun = sun;
+  }
+  function modeLabel() {
+    if (mode === "direct") return "Direct evaluation (selected mode)";
+    if (mode === "uniform") return "Uniform grid v1 (L = 128)";
+    return "Analytical core + residual grid (L = 128)";
+  }
   function resetRefs() {
-    sim.refs = sim.bodies.map(function (b) { return { s: [b.x, b.y, b.vx, b.vy], rx: [b.x], ry: [b.y] }; });
+    sim.refs = sim.bodies.map(function (b) {
+      var r = { s: [b.x, b.y, b.vx, b.vy], rx: [b.x], ry: [b.y] };
+      r.cj0 = jacobiOf(r.s); r.cjMax = 0; r.accepted = 0; r.rejected = 0;
+      return r;
+    });
   }
   function reset(p) {
     sim.bodies = makeBodies(p);
+    sim.steps = 0;
     resetRefs();
     sim.t = 0;
     updateReadout();
@@ -391,40 +525,69 @@
     }
   }
 
+  function fmt(v) { return isFinite(v) ? v.toExponential(2) : "n/a"; }
   function updateReadout() {
-    var drift = 0;
+    var drift = 0, cj = 0, cjRef = 0, acc = 0, rej = 0, hLast = 0, hMin = Infinity;
     for (var i = 0; i < sim.bodies.length; i++) {
-      var r = sim.refs[i];
-      if (r) drift = Math.max(drift, Math.hypot(sim.bodies[i].x - r.s[0], sim.bodies[i].y - r.s[1]));
+      var b = sim.bodies[i], r = sim.refs[i];
+      if (r) drift = Math.max(drift, Math.hypot(b.x - r.s[0], b.y - r.s[1]));
+      cj = Math.max(cj, b.cjMax || 0);
+      acc += b.accepted || 0; rej += b.rejected || 0;
+      if (b.hLast) { hLast = Math.max(hLast, b.hLast); hMin = Math.min(hMin, b.hLast); }
     }
+    for (var k = 0; k < sim.refs.length; k++) cjRef = Math.max(cjRef, sim.refs[k].cjMax || 0);
     var n = sim.bodies.length;
-    readoutEl.textContent = "t = " + sim.t.toFixed(2) + " TU (" + (sim.t / (2 * Math.PI)).toFixed(2) +
-      " lunar months) · " + n + (n === 1 ? " body" : " bodies") +
-      " · largest pilot-vs-direct gap " + (isFinite(drift) ? drift.toExponential(2) : "n/a");
+    var l1 = "t = " + sim.t.toFixed(2) + " TU (" + (sim.t / (2 * Math.PI)).toFixed(2) + " lunar months) · " +
+      n + (n === 1 ? " body" : " bodies") + " · " + modeLabel() + " · " +
+      (integ === "rk45" ? "adaptive RK45" : "fixed RK4") +
+      " · largest gap vs direct reference " + fmt(drift);
+    var l2 = "Jacobi drift max |ΔC_J|: selected mode " + fmt(cj) + " · direct reference " + fmt(cjRef) +
+      (sun ? " (Sun on: C_J is not conserved)" : "");
+    var l3 = integ === "rk45"
+      ? "Adaptive step size (last): " + (hLast ? hLast.toExponential(2) : "–") + " TU · accepted steps " + acc +
+        " · rejected " + rej + " · frame advance " + (STEPS_PER_FRAME * DT).toFixed(3) + " TU"
+      : "Fixed step dt = " + DT + " TU · RK4 steps taken " + (sim.steps || 0);
+    readoutEl.innerHTML = "";
+    [l1, l2, l3].forEach(function (txt) { var d = document.createElement("div"); d.textContent = txt; readoutEl.appendChild(d); });
   }
 
   var frame = 0;
   function loop() {
     if (playing && sim.field) {
-      var field = sim.field;
-      var pf = function (x, y, t) { return field.accel(x, y, t); };
       var useSun = sim.sun;
       var df = function (x, y, t) { return directBg(x, y, t, useSun); };
-      for (var k = 0; k < STEPS_PER_FRAME; k++) {
-        for (var i = 0; i < sim.bodies.length; i++) {
-          var b = sim.bodies[i];
-          var qq = rk4(pf, [b.x, b.y, b.vx, b.vy], sim.t, DT);
-          b.x = qq[0]; b.y = qq[1]; b.vx = qq[2]; b.vy = qq[3];
-          if (isFinite(b.x) && isFinite(b.y)) { b.tx.push(b.x); b.ty.push(b.y); }
-          if (b.tx.length > MAX_TRACE) { b.tx.shift(); b.ty.shift(); }
+      var tEnd = sim.t + STEPS_PER_FRAME * DT;
+      if (integ === "rk4") {
+        for (var k = 0; k < STEPS_PER_FRAME; k++) {
+          for (var i = 0; i < sim.bodies.length; i++) {
+            var b = sim.bodies[i];
+            var qq = rk4(modeAccel, [b.x, b.y, b.vx, b.vy], sim.t, DT);
+            b.x = qq[0]; b.y = qq[1]; b.vx = qq[2]; b.vy = qq[3];
+            if (isFinite(b.x) && isFinite(b.y)) { b.tx.push(b.x); b.ty.push(b.y); }
+            if (b.tx.length > MAX_TRACE) { b.tx.shift(); b.ty.shift(); }
+            trackJacobi(b, qq);
+          }
+          for (var j = 0; j < sim.refs.length; j++) {
+            var r = sim.refs[j];
+            r.s = rk4(df, r.s, sim.t, DT);
+            if (isFinite(r.s[0]) && isFinite(r.s[1])) { r.rx.push(r.s[0]); r.ry.push(r.s[1]); }
+            if (r.rx.length > MAX_TRACE) { r.rx.shift(); r.ry.shift(); }
+            trackJacobi(r, r.s);
+          }
+          sim.t += DT;
+          sim.steps = (sim.steps || 0) + 1;
         }
-        for (var j = 0; j < sim.refs.length; j++) {
-          var r = sim.refs[j];
-          r.s = rk4(df, r.s, sim.t, DT);
-          if (isFinite(r.s[0]) && isFinite(r.s[1])) { r.rx.push(r.s[0]); r.ry.push(r.s[1]); }
-          if (r.rx.length > MAX_TRACE) { r.rx.shift(); r.ry.shift(); }
+      } else {
+        for (var a = 0; a < sim.bodies.length; a++) rk45Advance(modeAccel, sim.bodies[a], sim.t, tEnd);
+        for (var c = 0; c < sim.refs.length; c++) {
+          var rf = sim.refs[c];
+          if (!rf.tx) { rf.tx = rf.rx; rf.ty = rf.ry; }
+          rf.x = rf.s[0]; rf.y = rf.s[1]; rf.vx = rf.s[2]; rf.vy = rf.s[3];
+          rk45Advance(df, rf, sim.t, tEnd);
+          rf.s = [rf.x, rf.y, rf.vx, rf.vy];
+          rf.rx = rf.tx; rf.ry = rf.ty;
         }
-        sim.t += DT;
+        sim.t = tEnd;
       }
     }
     draw();
@@ -446,11 +609,26 @@
     playBtn.textContent = playing ? "Pause" : "Play";
   });
   resetBtn.addEventListener("click", function () { reset(preset); });
+  modeBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      mode = btn.getAttribute("data-mode");
+      modeBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      legendMain.textContent = modeLabel();
+      rebuildField();
+      reset(preset);
+    });
+  });
+  integBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      integ = btn.getAttribute("data-integ");
+      integBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      reset(preset);
+    });
+  });
   sunBox.addEventListener("change", function () {
     sun = sunBox.checked;
     if (sim.field === null || sim.sun !== sun) {
-      sim.field = new Field(sun);
-      sim.sun = sun;
+      rebuildField();
       resetRefs();
       sim.bodies.forEach(function (b) { b.tx = [b.x]; b.ty = [b.y]; });
     }
@@ -464,8 +642,12 @@
     var y = VIEW - ((clientY - rect.top) / rect.height) * 2 * VIEW;
     if (Math.hypot(x + MU, y) < 0.03 || Math.hypot(x - 1 + MU, y) < 0.02) return;
     if (sim.bodies.length >= MAX_BODIES) return;
-    sim.bodies.push({ x: x, y: y, vx: 0, vy: 0, tx: [x], ty: [y] });
-    sim.refs.push({ s: [x, y, 0, 0], rx: [x], ry: [y] });
+    var nb = { x: x, y: y, vx: 0, vy: 0, tx: [x], ty: [y] };
+    nb.cj0 = jacobiOf([x, y, 0, 0]); nb.cjMax = 0; nb.accepted = 0; nb.rejected = 0;
+    sim.bodies.push(nb);
+    var nr = { s: [x, y, 0, 0], rx: [x], ry: [y] };
+    nr.cj0 = nb.cj0; nr.cjMax = 0;
+    sim.refs.push(nr);
     updateReadout();
   }
   cv.addEventListener("pointerdown", function (e) {
@@ -479,14 +661,18 @@
     window.addEventListener("resize", resize);
   }
 
-  sim.field = new Field(false);
-  sim.sun = false;
+  rebuildField();
+  legendMain.textContent = modeLabel();
   reset("l4");
   resize();
   requestAnimationFrame(loop);
 
   // expose a tiny hook for automated checks
-  window.__pilotExplorer = { sim: sim, reset: function () { reset(preset); }, potential: potential };
+  window.__pilotExplorer = { sim: sim, reset: function () { reset(preset); }, potential: potential,
+    setMode: function (m) { mode = m; rebuildField(); reset(preset); },
+    setInteg: function (g) { integ = g; reset(preset); },
+    setPreset: function (p) { preset = p; reset(preset); },
+    readout: updateReadout, jacobi: jacobiOf, modeAccel: function (x, y, t) { return modeAccel(x, y, t); } };
 })();
 </script>
 </body>
