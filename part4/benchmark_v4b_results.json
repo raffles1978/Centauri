@@ -1,0 +1,1072 @@
+{
+ "generated": "2026-12-24 14:17:56 GMT",
+ "platform": "Linux-6.12.115+-x86_64-with-glibc2.41",
+ "numpy": "2.5.5",
+ "spiceypy": "8.4.0",
+ "verification": {
+  "kernels": {
+   "lsk": {
+    "file": "data/naif0012.tls",
+    "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/lsk/naif0012.tls",
+    "bytes": 5257
+   },
+   "spk": {
+    "file": "data/de440s.bsp",
+    "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp",
+    "bytes": 32726016
+   },
+   "bpc": {
+    "file": "data/moon_pa_de440_200625.bpc",
+    "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/moon_pa_de440_200625.bpc",
+    "bytes": 12863488
+   },
+   "fk": {
+    "file": "data/moon_de440_250416.tf",
+    "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/fk/satellites/moon_de440_250416.tf",
+    "bytes": 19478
+   },
+   "pck": {
+    "file": "data/pck00011.tpc",
+    "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00011.tpc",
+    "bytes": 131226
+   }
+  },
+  "earth_moon_distance": {
+   "window": "2026-12-01 to 2027-01-25 (TDB)",
+   "perigees": [
+    {
+     "utc_tdb": "2026-12-24T08:28:48",
+     "km": 356650.2018496972
+    },
+    {
+     "utc_tdb": "2027-01-21T21:43:53",
+     "km": 357283.20217156067
+    }
+   ],
+   "apogees": [
+    {
+     "utc_tdb": "2026-12-11T06:54:06",
+     "km": 406419.3689054444
+    },
+    {
+     "utc_tdb": "2027-01-07T08:10:27",
+     "km": 406606.98447997775
+    }
+   ],
+   "anomalistic_month_days": 28.55213804365584,
+   "min_km_over_month": 356650.2018496972,
+   "max_km_over_month": 406606.98447997775,
+   "peak_to_peak_pct_of_min": 14.007221185124626,
+   "peak_to_peak_pct_of_mean_LU": 12.99604126698245,
+   "range_over_LU": [
+    0.9278100984643528,
+    1.0577705111341773
+   ]
+  },
+  "orientation": {
+   "frame": "MOON_PA (alias of MOON_PA_DE440, from moon_pa_de440_200625.bpc)",
+   "fk_defines_MOON_PA_alias": true,
+   "max_orthonormality_error": 4.440892098500626e-16,
+   "det_range": [
+    0.9999999999999996,
+    1.0000000000000004
+   ],
+   "sub_earth_longitude_deg": [
+    -7.954689168242363,
+    7.575266323106382
+   ],
+   "sub_earth_latitude_deg": [
+    -6.7512040047797015,
+    6.754740924047275
+   ],
+   "angle_between_plus_x_PA_and_sub_earth_direction_deg": [
+    3.0026619441810345,
+    9.958508245142317
+   ],
+   "pa_vs_me_rotation_deg": 0.028863328209199266
+  },
+  "grail_frame": {
+   "label_statement": "The planetary ephemeris used is de430 and defines the lunar body-fixed coordinate system in the principal axes frame.",
+   "label_says_principal_axes": true,
+   "note": "GRGM1200A is referenced to the DE430 PA frame; DE440 PA differs from DE430 PA only at the sub-arcsecond level, negligible next to grid interpolation errors of metres."
+  },
+  "constants": {
+   "GM_earth_km3_s2": 398600.43550702266,
+   "GM_moon_km3_s2": 4902.80011845755,
+   "GM_sun_km3_s2": 132712440041.27942,
+   "LU_km": 384400.0,
+   "TU_s": 375190.2619188345
+  }
+ },
+ "force_magnitudes_100km_LLO": {
+  "perigee": {
+   "earth_monopole_tide_m_s2": 3.246676727178119e-05,
+   "sun_monopole_tide_m_s2": 1.51727944901685e-07,
+   "earth_J2_differential_m_s2": 3.04135499780091e-11,
+   "srp_m_s2": 9.120000000000001e-08,
+   "grail_n>=2_m_s2": 0.0007535546342156817,
+   "moon_monopole_m_s2": 1.4512865614377026,
+   "venus_tide_m_s2": 1.2489525498018558e-12,
+   "jupiter_tide_m_s2": 1.001489112796818e-12,
+   "mars_tide_m_s2": 3.257627300784385e-14
+  },
+  "apogee": {
+   "earth_monopole_tide_m_s2": 2.1896270056545e-05,
+   "sun_monopole_tide_m_s2": 1.5387767660424754e-07,
+   "earth_J2_differential_m_s2": 1.5750515152075802e-11,
+   "srp_m_s2": 9.120000000000001e-08,
+   "grail_n>=2_m_s2": 0.0007535546342156817,
+   "moon_monopole_m_s2": 1.4512865614377026,
+   "venus_tide_m_s2": 8.559817296701874e-13,
+   "jupiter_tide_m_s2": 1.1735170241580454e-12,
+   "mars_tide_m_s2": 4.8184877488153674e-14
+  },
+  "earth_pole_icrf": [
+   0.002622684149241016,
+   -7.915869249839973e-06,
+   0.9999965607266819
+  ],
+  "earth_pole_tilt_from_icrf_z_deg": 0.1502695894720941
+ },
+ "cr3bp_rotating_grid_breakdown": {
+  "L2_distance_from_moon_LU": 0.16783275100786932,
+  "L2_distance_from_moon_km_at_perigee": 59857.58452394656,
+  "L2_distance_from_moon_km_at_apogee": 68241.96878428869,
+  "L2_shift_perigee_to_apogee_km": 8384.384260342124,
+  "earth_position_offset_vs_CR3BP_LU_at_perigee_km": 27749.798150302784,
+  "earth_position_offset_vs_CR3BP_LU_at_apogee_km": 22206.98447997775,
+  "static_rotating_grid_earth_term": {
+   "perigee": {
+    "mean": {
+     "earth_gravity_error_m_s2": [
+      0.00016687714952705709,
+      0.00017662154402625174,
+      8.159400838374264e-05,
+      0.0016070281585789398,
+      0.00017676948126279544
+     ],
+     "earth_gravity_error_over_lunar_residual_at_L2": null
+    },
+    "scaled": {
+     "earth_gravity_error_m_s2": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "earth_gravity_error_over_lunar_residual_at_L2": null
+    },
+    "grail_residual_at_L2_m_s2": 5.824728091264797e-10
+   },
+   "apogee": {
+    "mean": {
+     "earth_gravity_error_m_s2": [
+      0.00010454013614031377,
+      0.00011061215225944925,
+      5.054753197559587e-05,
+      0.0009677187047972133,
+      0.00011009353998404933
+     ],
+     "earth_gravity_error_over_lunar_residual_at_L2": null
+    },
+    "scaled": {
+     "earth_gravity_error_m_s2": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "earth_gravity_error_over_lunar_residual_at_L2": null
+    },
+    "grail_residual_at_L2_m_s2": 3.443464206102269e-10
+   }
+  },
+  "explanation": "A CR3BP rotating-frame grid is built for a fixed Earth-Moon distance LU = 384400 km and a Moon fixed in the rotating frame. Under DE440 the Earth-Moon distance breathes between 356650 and 406607 km, so in mean-scaled rotating coordinates the Earth sits 27750 km inside / 22207 km outside its CR3BP position, and L2 moves by 8384 km between perigee and apogee. The lunar PA frame also librates by up to ~8 deg relative to the Earth-Moon line, so the lunar field is not static in the rotating frame either. The body-fixed lunar shell stores the field in PA coordinates, where it is exactly static (apart from solid-body tides, neglected here as in Part 4a); breathing and libration enter only through the analytical Earth/Sun terms and the exact rotation R(t)."
+ },
+ "shells": {
+  "sph32_tri_f64": {
+   "label": "Nested spherical (32, 91, 180) trilinear",
+   "dims": [
+    32,
+    91,
+    180
+   ],
+   "order": 1,
+   "dtype": "float64",
+   "build_s": 21.953468958003214,
+   "memory_MB_float64": 12.57984,
+   "memory_MB_float32": 6.28992
+  },
+  "sph32_cub_f64": {
+   "label": "Nested spherical (32, 91, 180) tricubic",
+   "dims": [
+    32,
+    91,
+    180
+   ],
+   "order": 3,
+   "dtype": "float64",
+   "build_s": 21.92700725800023,
+   "memory_MB_float64": 12.57984,
+   "memory_MB_float32": 6.28992
+  },
+  "sph32_tri_f32": {
+   "label": "Nested spherical (32, 91, 180) trilinear float32",
+   "dims": [
+    32,
+    91,
+    180
+   ],
+   "order": 1,
+   "dtype": "float32",
+   "build_s": 21.77446472200245,
+   "memory_MB_float64": 12.57984,
+   "memory_MB_float32": 6.28992
+  },
+  "sph32_cub_f32": {
+   "label": "Nested spherical (32, 91, 180) tricubic float32",
+   "dims": [
+    32,
+    91,
+    180
+   ],
+   "order": 3,
+   "dtype": "float32",
+   "build_s": 21.207324745999358,
+   "memory_MB_float64": 12.57984,
+   "memory_MB_float32": 6.28992
+  },
+  "sph48_cub_f32": {
+   "label": "Nested spherical (48, 121, 240) tricubic float32",
+   "dims": [
+    48,
+    121,
+    240
+   ],
+   "order": 3,
+   "dtype": "float32",
+   "build_s": 58.37878482200176,
+   "memory_MB_float64": 33.45408,
+   "memory_MB_float32": 16.72704
+  }
+ },
+ "trajectory_A": {
+  "description": "24 h, 100 km polar LLO (orbit plane contains the PA pole, start on the PA +x axis), defined in the Moon PA frame at epoch and mapped to Moon-centred ICRF with sxform.",
+  "perigee": {
+   "epoch_utc_tdb": "2026-12-24T08:28:48",
+   "earth_moon_distance_km": 356650.2018496972,
+   "state0_moon_centred_icrf_km_kms": [
+    200.28894120565377,
+    -1689.835139589055,
+    -694.6837705321444,
+    0.03094275749101911,
+    -0.6177423713914889,
+    1.5115946320753735
+   ],
+   "moon_radius_range_km": [
+    1834.8989313320776,
+    1840.1813092224909
+   ],
+   "altitude_range_km": [
+    96.89893133207761,
+    102.18130922249088
+   ],
+   "reference": "direct GRAIL 50x50 + DE440 + PA, DOP853 rtol 1e-12 atol 1e-9, nfev 15077",
+   "real_ephemeris_effects": {
+    "full": {
+     "vs_full_de440_pa": {
+      "end_m": 0.0,
+      "rms_m": 0.0,
+      "max_m": 0.0
+     },
+     "rk4_4000_vs_own_dop853": {
+      "end_m": 0.9895427206382619,
+      "rms_m": 0.5032554877249852,
+      "max_m": 0.9895427206382619
+     }
+    },
+    "locked": {
+     "vs_full_de440_pa": {
+      "end_m": 910.0183727789627,
+      "rms_m": 768.4685164698227,
+      "max_m": 2342.8794428798137
+     },
+     "rk4_4000_vs_own_dop853": {
+      "end_m": 0.9937612104635523,
+      "rms_m": 0.5067389306470457,
+      "max_m": 0.9937612104635523
+     }
+    },
+    "frozen_pa": {
+     "vs_full_de440_pa": {
+      "end_m": 4171.687718113613,
+      "rms_m": 2226.6847017054665,
+      "max_m": 6352.714826002045
+     },
+     "rk4_4000_vs_own_dop853": {
+      "end_m": 0.9475166678168192,
+      "rms_m": 0.47244533594420435,
+      "max_m": 0.9475166678168192
+     }
+    },
+    "circular_LU": {
+     "vs_full_de440_pa": {
+      "end_m": 414.65598206719176,
+      "rms_m": 209.91759378354016,
+      "max_m": 434.1612371531578
+     },
+     "rk4_4000_vs_own_dop853": {
+      "end_m": 1.0008257496730542,
+      "rms_m": 0.5083961699647923,
+      "max_m": 1.0008257496730542
+     }
+    },
+    "circular_LU_pa": {
+     "vs_full_de440_pa": {
+      "end_m": 434.1471403761488,
+      "rms_m": 246.11670994115988,
+      "max_m": 442.36156160839334
+     },
+     "rk4_4000_vs_own_dop853": {
+      "end_m": 0.9641890717073921,
+      "rms_m": 0.4899855338922389,
+      "max_m": 0.9641890717073921
+     }
+    },
+    "circular_instant_radius": {
+     "vs_full_de440_pa": {
+      "end_m": 130.66313405429327,
+      "rms_m": 91.20414917906945,
+      "max_m": 221.49377835896888
+     },
+     "rk4_4000_vs_own_dop853": {}
+    }
+   },
+   "accuracy_rk4_4000": [
+    {
+     "label": "Direct GRAIL 50x50 (RK4 floor)",
+     "model": "direct",
+     "end_m": 0.9895427206382619,
+     "rms_m": 0.5032554877249852,
+     "max_m": 0.9895427206382619,
+     "rk4_steps": 4000,
+     "propagate_s": 139.85914536600103
+    },
+    {
+     "label": "Nested spherical (32, 91, 180) trilinear",
+     "model": "sph32_tri_f64",
+     "end_m": 561.2781708063253,
+     "rms_m": 305.5517929152242,
+     "max_m": 561.2781708063253,
+     "rk4_steps": 4000,
+     "propagate_s": 3.260401751002064,
+     "memory_MB_float32": 6.28992,
+     "memory_MB_float64": 12.57984,
+     "build_s": 21.953468958003214
+    },
+    {
+     "label": "Nested spherical (32, 91, 180) tricubic",
+     "model": "sph32_cub_f64",
+     "end_m": 110.99296123424291,
+     "rms_m": 56.32072391291198,
+     "max_m": 111.69735481097487,
+     "rk4_steps": 4000,
+     "propagate_s": 9.588270434000151,
+     "memory_MB_float32": 6.28992,
+     "memory_MB_float64": 12.57984,
+     "build_s": 21.92700725800023
+    },
+    {
+     "label": "Nested spherical (32, 91, 180) trilinear float32",
+     "model": "sph32_tri_f32",
+     "end_m": 561.2698293994147,
+     "rms_m": 305.5479635460753,
+     "max_m": 561.2698293994147,
+     "rk4_steps": 4000,
+     "propagate_s": 3.2094813069998054,
+     "memory_MB_float32": 6.28992,
+     "memory_MB_float64": 12.57984,
+     "build_s": 21.77446472200245
+    },
+    {
+     "label": "Nested spherical (32, 91, 180) tricubic float32",
+     "model": "sph32_cub_f32",
+     "end_m": 110.98413273729666,
+     "rms_m": 56.31666381967158,
+     "max_m": 111.68864948529384,
+     "rk4_steps": 4000,
+     "propagate_s": 10.344611918997543,
+     "memory_MB_float32": 6.28992,
+     "memory_MB_float64": 12.57984,
+     "build_s": 21.207324745999358
+    },
+    {
+     "label": "Nested spherical (48, 121, 240) tricubic float32",
+     "model": "sph48_cub_f32",
+     "end_m": 68.1058860300882,
+     "rms_m": 32.98700671627981,
+     "max_m": 68.1058860300882,
+     "rk4_steps": 4000,
+     "propagate_s": 9.869794078000268,
+     "memory_MB_float32": 16.72704,
+     "memory_MB_float64": 33.45408,
+     "build_s": 58.37878482200176
+    }
+   ]
+  },
+  "apogee": {
+   "epoch_utc_tdb": "2027-01-07T08:10:27",
+   "earth_moon_distance_km": 406606.98447997775,
+   "state0_moon_centred_icrf_km_kms": [
+    -337.0024015963628,
+    1671.1599051227943,
+    686.9482897775179,
+    0.022304152190753025,
+    -0.6170404810531801,
+    1.5120350106177731
+   ],
+   "moon_radius_range_km": [
+    1834.9349820565442,
+    1840.1523332157271
+   ],
+   "altitude_range_km": [
+    96.93498205654419,
+    102.15233321572714
+   ],
+   "reference": "direct GRAIL 50x50 + DE440 + PA, DOP853 rtol 1e-12 atol 1e-9, nfev 15173",
+   "real_ephemeris_effects": {
+    "full": {
+     "vs_full_de440_pa": {
+      "end_m": 0.0,
+      "rms_m": 0.0,
+      "max_m": 0.0
+     },
+     "rk4_4000_vs_own_dop853": {
+      "end_m": 1.0772986431650098,
+      "rms_m": 0.5435267744462283,
+      "max_m": 1.0772986431650098
+     }
+    },
+    "locked": {
+     "vs_full_de440_pa": {
+      "end_m": 344.57894822282515,
+      "rms_m": 239.14831381805908,
+      "max_m": 779.630888273428
+     },
+     "rk4_4000_vs_own_dop853": {
+      "end_m": 1.0464323296450797,
+      "rms_m": 0.5313327099982315,
+      "max_m": 1.0464323296450797
+     }
+    },
+    "frozen_pa": {
+     "vs_full_de440_pa": {
+      "end_m": 4168.635115658078,
+      "rms_m": 2227.018484120083,
+      "max_m": 6354.137787229766
+     },
+     "rk4_4000_vs_own_dop853": {
+      "end_m": 1.0739609483593155,
+      "rms_m": 0.5439809770316422,
+      "max_m": 1.0739609483593155
+     }
+    },
+    "circular_LU": {
+     "vs_full_de440_pa": {
+      "end_m": 428.29458763411895,
+      "rms_m": 341.85958496973456,
+      "max_m": 860.9273033773095
+     },
+     "rk4_4000_vs_own_dop853": {
+      "end_m": 1.0380116217355366,
+      "rms_m": 0.5262391933384764,
+      "max_m": 1.0380116217355366
+     }
+    },
+    "circular_LU_pa": {
+     "vs_full_de440_pa": {
+      "end_m": 258.5221302243398,
+      "rms_m": 147.2181304480772,
+      "max_m": 263.67243061338314
+     },
+     "rk4_4000_vs_own_dop853": {
+      "end_m": 1.072060144992905,
+      "rms_m": 0.5414498100182719,
+      "max_m": 1.072060144992905
+     }
+    },
+    "circular_instant_radius": {
+     "vs_full_de440_pa": {
+      "end_m": 266.97028236123737,
+      "rms_m": 238.7440235941175,
+      "max_m": 624.5184922845126
+     },
+     "rk4_4000_vs_own_dop853": {}
+    }
+   },
+   "accuracy_rk4_4000": [
+    {
+     "label": "Direct GRAIL 50x50 (RK4 floor)",
+     "model": "direct",
+     "end_m": 1.0772986431650098,
+     "rms_m": 0.5435267744462283,
+     "max_m": 1.0772986431650098,
+     "rk4_steps": 4000,
+     "propagate_s": 142.9375093439994
+    },
+    {
+     "label": "Nested spherical (32, 91, 180) trilinear",
+     "model": "sph32_tri_f64",
+     "end_m": 563.5601014037885,
+     "rms_m": 306.3452470150422,
+     "max_m": 563.5601014037885,
+     "rk4_steps": 4000,
+     "propagate_s": 3.5698277649971715,
+     "memory_MB_float32": 6.28992,
+     "memory_MB_float64": 12.57984,
+     "build_s": 21.953468958003214
+    },
+    {
+     "label": "Nested spherical (32, 91, 180) tricubic",
+     "model": "sph32_cub_f64",
+     "end_m": 110.31176428661128,
+     "rms_m": 56.095979169790745,
+     "max_m": 111.03603752639546,
+     "rk4_steps": 4000,
+     "propagate_s": 9.679445319001388,
+     "memory_MB_float32": 6.28992,
+     "memory_MB_float64": 12.57984,
+     "build_s": 21.92700725800023
+    },
+    {
+     "label": "Nested spherical (32, 91, 180) trilinear float32",
+     "model": "sph32_tri_f32",
+     "end_m": 563.5517434903857,
+     "rms_m": 306.34141807126684,
+     "max_m": 563.5517434903857,
+     "rk4_steps": 4000,
+     "propagate_s": 3.3207552029998624,
+     "memory_MB_float32": 6.28992,
+     "memory_MB_float64": 12.57984,
+     "build_s": 21.77446472200245
+    },
+    {
+     "label": "Nested spherical (32, 91, 180) tricubic float32",
+     "model": "sph32_cub_f32",
+     "end_m": 110.30294788097113,
+     "rms_m": 56.091925647520505,
+     "max_m": 111.02734374815162,
+     "rk4_steps": 4000,
+     "propagate_s": 9.822399466997012,
+     "memory_MB_float32": 6.28992,
+     "memory_MB_float64": 12.57984,
+     "build_s": 21.207324745999358
+    },
+    {
+     "label": "Nested spherical (48, 121, 240) tricubic float32",
+     "model": "sph48_cub_f32",
+     "end_m": 67.77533406579268,
+     "rms_m": 32.86152121293659,
+     "max_m": 67.77533406579268,
+     "rk4_steps": 4000,
+     "propagate_s": 9.7160249869994,
+     "memory_MB_float32": 16.72704,
+     "memory_MB_float64": 33.45408,
+     "build_s": 58.37878482200176
+    }
+   ]
+  }
+ },
+ "trajectory_B": {
+  "description": "Real-DE440 lunar flyby starting at 30,000 km (apoapsis of a PA-frame ellipse, inclination 60 deg, RAAN 30 deg, Earth-side perilune), epoch = lunar perigee",
+  "design_perilune_radius_km": 2716.162109375,
+  "state0": [
+   17739.90271340877,
+   -22283.171822195087,
+   -9421.045868762287,
+   -0.004310092526411374,
+   0.05263687970262647,
+   -0.13261555819877424
+  ],
+  "duration_h": 52.14993930793572,
+  "perilune_altitude_km": 178.6819214954594,
+  "perilune_time_h": 25.944594805698017,
+  "start_moon_distance_km": 30000.0,
+  "end_moon_distance_km": 30175.9630505955,
+  "r_max_crossing_times_h": [
+   23.206722992031395,
+   28.617279195229724
+  ],
+  "accuracy_rk4_8000": [
+   {
+    "label": "Direct GRAIL 50x50 (RK4 floor)",
+    "model": "direct",
+    "end_m": 0.24095096590773588,
+    "rms_m": 0.14157271192707466,
+    "max_m": 0.2448400352369342,
+    "rk4_steps": 8000
+   },
+   {
+    "label": "Nested spherical (32, 91, 180) trilinear",
+    "model": "sph32_tri_f64",
+    "end_m": 89.33929620287434,
+    "rms_m": 30.640100144866864,
+    "max_m": 89.33929620287434,
+    "rk4_steps": 8000
+   },
+   {
+    "label": "Nested spherical (32, 91, 180) tricubic",
+    "model": "sph32_cub_f64",
+    "end_m": 73.87628413876575,
+    "rms_m": 24.574568393483457,
+    "max_m": 73.87628413876575,
+    "rk4_steps": 8000
+   },
+   {
+    "label": "Nested spherical (32, 91, 180) trilinear float32",
+    "model": "sph32_tri_f32",
+    "end_m": 89.33867959791556,
+    "rms_m": 30.639886522310956,
+    "max_m": 89.33867959791556,
+    "rk4_steps": 8000
+   },
+   {
+    "label": "Nested spherical (32, 91, 180) tricubic float32",
+    "model": "sph32_cub_f32",
+    "end_m": 73.87560178380915,
+    "rms_m": 24.574334477836885,
+    "max_m": 73.87560178380915,
+    "rk4_steps": 8000
+   },
+   {
+    "label": "Nested spherical (48, 121, 240) tricubic float32",
+    "model": "sph48_cub_f32",
+    "end_m": 17.32116424392677,
+    "rms_m": 5.811033049312318,
+    "max_m": 17.32116424392677,
+    "rk4_steps": 8000
+   }
+  ]
+ },
+ "trajectory_C": {
+  "description": "Part 3 L2 southern halo mapped into real DE440 Moon-centred ICRF with the instantaneous pulsating-rotating transform; propagated one halo period (14.702 d)",
+  "period_days": 14.701651184190956,
+  "start_at_perigee": {
+   "epoch_utc_tdb": "2026-12-24T08:28:48",
+   "state0": [
+    -6221.808995284766,
+    69530.78137025639,
+    11550.750369734422,
+    -0.043237900923595696,
+    -0.003152715789477928,
+    -0.004363876198150943
+   ],
+   "moon_distance_range_km": [
+    58058.56500209677,
+    246096.73262771865
+   ],
+   "deviation_from_cr3bp_halo_in_pulsating_rotating_frame": {
+    "rms_km": 64000.05917970512,
+    "max_km": 182418.74516430096,
+    "end_km": 182418.74516430096
+   },
+   "z_range_km_icrf": [
+    -125585.89213674539,
+    21784.253850273784
+   ],
+   "circular_LU_earth_moon_locked_vs_de440": {
+    "end_m": 318998809.5908277,
+    "rms_m": 129039424.49671125,
+    "max_m": 318998809.5908277
+   },
+   "circular_model_deviation_from_cr3bp_halo": {
+    "rms_km": 80358.08210878911,
+    "max_km": 150101.13322083352
+   },
+   "circular_model_moon_distance_range_km": [
+    4069.644590462206,
+    75693.64561402556
+   ],
+   "accuracy_rk4_3000": [
+    {
+     "label": "Direct GRAIL 50x50 (RK4 floor)",
+     "model": "direct",
+     "end_m": 0.0074126107401205395,
+     "rms_m": 0.0029209485028971376,
+     "max_m": 0.0078564173585187,
+     "rk4_steps": 3000
+    },
+    {
+     "label": "Nested spherical (32, 91, 180) trilinear float32",
+     "model": "sph32_tri_f32",
+     "end_m": 0.0074126107401205395,
+     "rms_m": 0.0029209485028971376,
+     "max_m": 0.0078564173585187,
+     "rk4_steps": 3000
+    },
+    {
+     "label": "Nested spherical (32, 91, 180) tricubic float32",
+     "model": "sph32_cub_f32",
+     "end_m": 0.0074126107401205395,
+     "rms_m": 0.0029209485028971376,
+     "max_m": 0.0078564173585187,
+     "rk4_steps": 3000
+    },
+    {
+     "label": "Nested spherical (48, 121, 240) tricubic float32",
+     "model": "sph48_cub_f32",
+     "end_m": 0.0074126107401205395,
+     "rms_m": 0.0029209485028971376,
+     "max_m": 0.0078564173585187,
+     "rk4_steps": 3000
+    }
+   ],
+   "min_moon_distance_km": 58058.56500209677
+  },
+  "start_at_apogee": {
+   "epoch_utc_tdb": "2027-01-07T08:10:27",
+   "state0": [
+    15921.892689902175,
+    -56170.05786720291,
+    -55667.746451936255,
+    -0.00446847236405945,
+    -0.0006441805617913576,
+    -0.0006238935024109049
+   ],
+   "moon_distance_range_km": [
+    10197.378650179271,
+    80668.95352408351
+   ],
+   "deviation_from_cr3bp_halo_in_pulsating_rotating_frame": {
+    "rms_km": 30717.965645274107,
+    "max_km": 80628.47089392018,
+    "end_km": 44339.16407799852
+   },
+   "z_range_km_icrf": [
+    -55668.441205541145,
+    27122.95499078732
+   ],
+   "circular_LU_earth_moon_locked_vs_de440": {
+    "end_m": 356500996.3575722,
+    "rms_m": 148511741.90481576,
+    "max_m": 356500996.3575722
+   },
+   "circular_model_deviation_from_cr3bp_halo": {
+    "rms_km": 136787.8775556066,
+    "max_km": 356211.03809409164
+   },
+   "circular_model_moon_distance_range_km": [
+    76085.11676587323,
+    390263.0492315897
+   ],
+   "accuracy_rk4_3000": [
+    {
+     "label": "Direct GRAIL 50x50 (RK4 floor)",
+     "model": "direct",
+     "end_m": 1.7766216509263688,
+     "rms_m": 0.3210277404833717,
+     "max_m": 1.7766216509263688,
+     "rk4_steps": 3000
+    },
+    {
+     "label": "Nested spherical (32, 91, 180) trilinear float32",
+     "model": "sph32_tri_f32",
+     "end_m": 1.7768312622967144,
+     "rms_m": 0.3210652276896605,
+     "max_m": 1.7768312622967144,
+     "rk4_steps": 3000
+    },
+    {
+     "label": "Nested spherical (32, 91, 180) tricubic float32",
+     "model": "sph32_cub_f32",
+     "end_m": 1.7768312622967144,
+     "rms_m": 0.3210652276896605,
+     "max_m": 1.7768312622967144,
+     "rk4_steps": 3000
+    },
+    {
+     "label": "Nested spherical (48, 121, 240) tricubic float32",
+     "model": "sph48_cub_f32",
+     "end_m": 1.7768312622967144,
+     "rms_m": 0.3210652276896605,
+     "max_m": 1.7768312622967144,
+     "rk4_steps": 3000
+    }
+   ],
+   "min_moon_distance_km": 10197.378650179271
+  },
+  "start_at_perigee_mean_scale_mapping": {
+   "epoch_utc_tdb": "2026-12-24T08:28:48",
+   "state0": [
+    -9721.44037625417,
+    99200.64274456928,
+    24851.72809807831,
+    -0.13079086084338654,
+    -0.009473734121497476,
+    -0.013176402252933067
+   ],
+   "moon_distance_range_km": [
+    102727.22284470435,
+    914759.5307304509
+   ],
+   "deviation_from_cr3bp_halo_in_pulsating_rotating_frame": {
+    "rms_km": 464599.88324997446,
+    "max_km": 935769.2513626593,
+    "end_km": 935769.2513626593
+   },
+   "z_range_km_icrf": [
+    -66531.35585990909,
+    73163.45908586113
+   ],
+   "min_moon_distance_km": 102727.22284470435
+  },
+  "start_at_apogee_mean_scale_mapping": {
+   "epoch_utc_tdb": "2027-01-07T08:10:27",
+   "state0": [
+    10910.534342213577,
+    -33874.701637793856,
+    -42912.31162732403,
+    -0.05560476987694363,
+    -0.008054958334747897,
+    -0.007796029847851299
+   ],
+   "moon_distance_range_km": [
+    791.9037672548694,
+    55749.45434605387
+   ],
+   "deviation_from_cr3bp_halo_in_pulsating_rotating_frame": {
+    "rms_km": 75395.61745268822,
+    "max_km": 116746.0284788572,
+    "end_km": 116746.0284788572
+   },
+   "z_range_km_icrf": [
+    -42940.1908091596,
+    3736.4947479896537
+   ],
+   "min_moon_distance_km": 791.9037672548694
+  }
+ },
+ "runtime": {
+  "units": "ms per 100 RK4 steps (best of 3 after warm-up), vectorised NumPy over M spacecraft in ~100 km LLO, including DE440 lookups (Earth, Sun), MOON_PA rotation and Earth pole once per RHS call",
+  "rows": {
+   "direct_grail_L20": [
+    {
+     "M": 1,
+     "ms_per_100_rk4_steps": 761.5172080113553,
+     "ms_per_rhs": 2.0835839000937995,
+     "ephemeris_rotation_overhead_ms": 12.680658997851424,
+     "overhead_fraction": 0.01665183513182323
+    },
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 1252.1262120135361,
+     "ms_per_rhs": 3.1643735001125606,
+     "ephemeris_rotation_overhead_ms": 12.791219000064302,
+     "overhead_fraction": 0.010215598776975386
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 3031.6019599922583,
+     "ms_per_rhs": 7.752731299842708,
+     "ephemeris_rotation_overhead_ms": 12.77018099790439,
+     "overhead_fraction": 0.004212354117206403
+    }
+   ],
+   "direct_grail_L30": [
+    {
+     "M": 1,
+     "ms_per_100_rk4_steps": 1431.5922239911743,
+     "ms_per_rhs": 3.500836899911519,
+     "ephemeris_rotation_overhead_ms": 12.680658997851424,
+     "overhead_fraction": 0.008857731122972067
+    },
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 2488.8217040133895,
+     "ms_per_rhs": 6.105970399949001,
+     "ephemeris_rotation_overhead_ms": 12.791219000064302,
+     "overhead_fraction": 0.005139467796924792
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 6471.956999994291,
+     "ms_per_rhs": 16.28639310001745,
+     "ephemeris_rotation_overhead_ms": 12.77018099790439,
+     "overhead_fraction": 0.0019731560326985568
+    }
+   ],
+   "direct_grail_L50": [
+    {
+     "M": 1,
+     "ms_per_100_rk4_steps": 3372.109648000333,
+     "ms_per_rhs": 8.325287199841114,
+     "ephemeris_rotation_overhead_ms": 12.680658997851424,
+     "overhead_fraction": 0.0037604527496225035
+    },
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 5966.8092759966385,
+     "ms_per_rhs": 14.734300099735265,
+     "ephemeris_rotation_overhead_ms": 12.791219000064302,
+     "overhead_fraction": 0.0021437284834159177
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 17396.65528999467,
+     "ms_per_rhs": 43.24067519992241,
+     "ephemeris_rotation_overhead_ms": 12.77018099790439,
+     "overhead_fraction": 0.0007340595525422004
+    }
+   ],
+   "nested_spherical_trilinear_f32": [
+    {
+     "M": 1,
+     "ms_per_100_rk4_steps": 77.2432240046328,
+     "ms_per_rhs": 0.18667900003492832,
+     "ephemeris_rotation_overhead_ms": 12.680658997851424,
+     "overhead_fraction": 0.16416532532472855
+    },
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 114.49613999866416,
+     "ms_per_rhs": 0.2737484999670414,
+     "ephemeris_rotation_overhead_ms": 12.791219000064302,
+     "overhead_fraction": 0.11171746925454028
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 223.3153039996978,
+     "ms_per_rhs": 0.5446928000310436,
+     "ephemeris_rotation_overhead_ms": 12.77018099790439,
+     "overhead_fraction": 0.05718453132939636
+    }
+   ],
+   "nested_spherical_tricubic_f32": [
+    {
+     "M": 1,
+     "ms_per_100_rk4_steps": 231.61842000263277,
+     "ms_per_rhs": 0.5714842001907527,
+     "ephemeris_rotation_overhead_ms": 12.680658997851424,
+     "overhead_fraction": 0.05474805931975222
+    },
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 372.8879199916264,
+     "ms_per_rhs": 0.9221119002177147,
+     "ephemeris_rotation_overhead_ms": 12.791219000064302,
+     "overhead_fraction": 0.03430311982311345
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 929.0721439901972,
+     "ms_per_rhs": 2.1507569999812404,
+     "ephemeris_rotation_overhead_ms": 12.77018099790439,
+     "overhead_fraction": 0.013745090820459611
+    }
+   ]
+  },
+  "ephemeris_rotation_overhead": [
+   {
+    "M": 1,
+    "ms_per_100_rk4_steps": 12.680658997851424
+   },
+   {
+    "M": 200,
+    "ms_per_100_rk4_steps": 12.791219000064302
+   },
+   {
+    "M": 1000,
+    "ms_per_100_rk4_steps": 12.77018099790439
+   }
+  ],
+  "speedups": {
+   "nested_spherical_trilinear_f32_vs_direct_grail_L20": [
+    {
+     "M": 1,
+     "speedup": 9.85869269213416
+    },
+    {
+     "M": 200,
+     "speedup": 10.935968776136425
+    },
+    {
+     "M": 1000,
+     "speedup": 13.57543305673471
+    }
+   ],
+   "nested_spherical_trilinear_f32_vs_direct_grail_L30": [
+    {
+     "M": 1,
+     "speedup": 18.533563848983206
+    },
+    {
+     "M": 200,
+     "speedup": 21.73716689525452
+    },
+    {
+     "M": 1000,
+     "speedup": 28.98125154916857
+    }
+   ],
+   "nested_spherical_trilinear_f32_vs_direct_grail_L50": [
+    {
+     "M": 1,
+     "speedup": 43.65573409776481
+    },
+    {
+     "M": 200,
+     "speedup": 52.11362825040437
+    },
+    {
+     "M": 1000,
+     "speedup": 77.90176032905569
+    }
+   ],
+   "nested_spherical_tricubic_f32_vs_direct_grail_L20": [
+    {
+     "M": 1,
+     "speedup": 3.2878093547253244
+    },
+    {
+     "M": 200,
+     "speedup": 3.3579157298569875
+    },
+    {
+     "M": 1000,
+     "speedup": 3.2630425738221738
+    }
+   ],
+   "nested_spherical_tricubic_f32_vs_direct_grail_L30": [
+    {
+     "M": 1,
+     "speedup": 6.18082199151044
+    },
+    {
+     "M": 200,
+     "speedup": 6.674449802689448
+    },
+    {
+     "M": 1000,
+     "speedup": 6.966043532635048
+    }
+   ],
+   "nested_spherical_tricubic_f32_vs_direct_grail_L50": [
+    {
+     "M": 1,
+     "speedup": 14.558901006068528
+    },
+    {
+     "M": 200,
+     "speedup": 16.001615917540665
+    },
+    {
+     "M": 1000,
+     "speedup": 18.72476255210836
+    }
+   ]
+  }
+ },
+ "total_seconds": 1088.088588388
+}

@@ -1,0 +1,1751 @@
+{
+ "generated": "2026-12-25 16:17:06 GMT",
+ "platform": "Linux-6.12.115+-x86_64-with-glibc2.41",
+ "recovery_note": "benchmark_v4c.py (started 2026-12-25 13:48 GMT) completed verification, shell builds, all single-thread and OpenMP timings, thread scaling and the full 24 h wall-clock runs, then crashed at 16:14 GMT in the final NumPy-rerun section: a.GrailModel.load had been restored to the default degree-60 coefficient file, so LunarSH(L=100) raised 'expected 5150 coefficients up to degree 100, found 1890'. The JSON is therefore written before the crash point from the run log v4c_build/bench.log (timings printed to 4 decimals of ms, 24 h wall times to 3 decimals of s), and the NumPy rerun and derived tables were re-executed afterwards by v4c_recovery/recover_v4c_results.py with the full-degree coefficient file.",
+ "hardware": {
+  "cpu": "Intel(R) Xeon(R) Processor",
+  "logical_cpus": 8,
+  "omp_max_threads": 8,
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "flags_single": "gcc -O3 -march=native -ffp-contract=off -fPIC -shared",
+  "flags_openmp": "gcc -O3 -march=native -ffp-contract=off -fopenmp -fPIC -shared",
+  "note": "-ffp-contract=off keeps FMA contraction from changing rounding; IEEE-754 compliant, no -ffast-math"
+ },
+ "verification": {
+  "direct_grail_C_vs_python": {
+   "description": "C direct GRAIL (n>=2, PA, km/s^2) vs pilot_field_v4b.LunarSH (= pilot_field_v4a.LunarGravity), 100 points incl. exact poles and 89.9999 deg",
+   "coefficients": "data/gggrx_1200a_sha.tab (full degree 1200), identical to the Part 4a degree-60 truncation up to degree 50",
+   "by_degree": {
+    "L8": {
+     "n_points": 100,
+     "max_rel_err": 4.410050539553758e-14,
+     "median_rel_err": 6.235711141099064e-15
+    },
+    "L20": {
+     "n_points": 100,
+     "max_rel_err": 6.027948262182192e-14,
+     "median_rel_err": 6.831868275236294e-15
+    },
+    "L30": {
+     "n_points": 100,
+     "max_rel_err": 6.968525275208023e-14,
+     "median_rel_err": 6.787774797805799e-15
+    },
+    "L50": {
+     "n_points": 100,
+     "max_rel_err": 8.306679076662408e-14,
+     "median_rel_err": 6.788858545112026e-15
+    },
+    "L100": {
+     "n_points": 100,
+     "max_rel_err": 7.498833172918297e-14,
+     "median_rel_err": 6.695323859725676e-15
+    }
+   }
+  },
+  "shell_C_vs_python": {
+   "description": "C nested shell (incl. 9,000-10,000 km blend and degree-8 exterior) vs pilot_field_v4b.BodyFixedShell loaded with the same Part 4a node tables; points from the surface to 30,000 km, including exact poles",
+   "by_shell": {
+    "sph32_tri_f32": {
+     "n_points": 455,
+     "max_rel_err": 5.149683103614457e-13,
+     "memory_MB": 6.28992
+    },
+    "sph32_cub_f32": {
+     "n_points": 455,
+     "max_rel_err": 4.585092932230037e-13,
+     "memory_MB": 6.28992
+    },
+    "sph32_tri_f64": {
+     "n_points": 455,
+     "max_rel_err": 5.149503804409016e-13,
+     "memory_MB": 12.57984
+    },
+    "sph32_cub_f64": {
+     "n_points": 455,
+     "max_rel_err": 4.58721572670321e-13,
+     "memory_MB": 12.57984
+    },
+    "sph48_cub_f32": {
+     "n_points": 455,
+     "max_rel_err": 8.010455568813658e-13,
+     "memory_MB": 16.72704
+    },
+    "sph48_tri_f32": {
+     "n_points": 455,
+     "max_rel_err": 7.88695453862215e-13,
+     "memory_MB": 16.72704
+    }
+   }
+  },
+  "trajectory_24h_LLO": {
+   "description": "Part 4b trajectory A: 24 h, 100 km polar LLO, 4,000 RK4 steps, reference = Python direct GRAIL 50x50 DOP853 (rtol 1e-12)",
+   "cases": {
+    "perigee": [
+     {
+      "model": "direct_grail_L50",
+      "C_vs_python_rk4_max_diff_m": 3.4904919819109955e-07,
+      "rms_vs_dop853_m": 0.5032949928862211,
+      "end_vs_dop853_m": 0.9896214942080358
+     },
+     {
+      "model": "sph32_tri_f32",
+      "rms_vs_dop853_m": 305.5717411114872,
+      "end_vs_dop853_m": 561.3180496162362,
+      "max_vs_dop853_m": 561.3180496162362,
+      "python_part4b_rms_vs_dop853_m": 305.5479635460753,
+      "C_vs_python_shell_rk4_max_diff_m": 1.8031722036496175e-06
+     },
+     {
+      "model": "sph32_cub_f32",
+      "rms_vs_dop853_m": 56.31914808999943,
+      "end_vs_dop853_m": 110.98845976648914,
+      "max_vs_dop853_m": 111.6927360966409,
+      "python_part4b_rms_vs_dop853_m": 56.31666381967158,
+      "C_vs_python_shell_rk4_max_diff_m": 1.144873873635633e-06
+     },
+     {
+      "model": "sph32_cub_f64",
+      "rms_vs_dop853_m": 56.32320776973896,
+      "end_vs_dop853_m": 110.99728740211785,
+      "max_vs_dop853_m": 111.7014405519256,
+      "python_part4b_rms_vs_dop853_m": 56.32072391291198,
+      "C_vs_python_shell_rk4_max_diff_m": 4.1852003237103127e-07
+     },
+     {
+      "model": "sph48_cub_f32",
+      "rms_vs_dop853_m": 32.987899482624464,
+      "end_vs_dop853_m": 68.10744049965719,
+      "max_vs_dop853_m": 68.10744049965719,
+      "python_part4b_rms_vs_dop853_m": 32.98700671627981,
+      "C_vs_python_shell_rk4_max_diff_m": 5.779178004016908e-07
+     }
+    ],
+    "apogee": [
+     {
+      "model": "direct_grail_L50",
+      "C_vs_python_rk4_max_diff_m": 1.1557507771740283e-06,
+      "rms_vs_dop853_m": 0.5437234749459757,
+      "end_vs_dop853_m": 1.0780579895933993
+     },
+     {
+      "model": "sph32_tri_f32",
+      "rms_vs_dop853_m": 306.32632015991067,
+      "end_vs_dop853_m": 563.5182105424428,
+      "max_vs_dop853_m": 563.5182105424428,
+      "python_part4b_rms_vs_dop853_m": 306.34141807126684,
+      "C_vs_python_shell_rk4_max_diff_m": 5.05878154306227e-07
+     },
+     {
+      "model": "sph32_cub_f32",
+      "rms_vs_dop853_m": 56.08911486650386,
+      "end_vs_dop853_m": 110.29763195562268,
+      "max_vs_dop853_m": 111.02220772956244,
+      "python_part4b_rms_vs_dop853_m": 56.091925647520505,
+      "C_vs_python_shell_rk4_max_diff_m": 8.457364297033356e-07
+     },
+     {
+      "model": "sph32_cub_f64",
+      "rms_vs_dop853_m": 56.093167283909246,
+      "end_vs_dop853_m": 110.30644635562162,
+      "max_vs_dop853_m": 111.0308995101217,
+      "python_part4b_rms_vs_dop853_m": 56.095979169790745,
+      "C_vs_python_shell_rk4_max_diff_m": 7.359794802642892e-07
+     },
+     {
+      "model": "sph48_cub_f32",
+      "rms_vs_dop853_m": 32.86035151045463,
+      "end_vs_dop853_m": 67.77288137587747,
+      "max_vs_dop853_m": 67.77288137587747,
+      "python_part4b_rms_vs_dop853_m": 32.86152121293659,
+      "C_vs_python_shell_rk4_max_diff_m": 3.991577900060375e-07
+     }
+    ]
+   }
+  }
+ },
+ "shell_build": {
+  "sph32_f32": {
+   "python_build_s_part4b": 21.77,
+   "nodes": 524160,
+   "C_1_thread_build_s": 6.344185729001765,
+   "table_max_abs_diff_vs_python": 5.684341886080802e-14,
+   "table_n_differing": 1,
+   "table_n_values": 1572480,
+   "C_8_thread_build_s": 0.8302317939960631,
+   "speedup_C_1T_vs_python": 3.431488441531713,
+   "speedup_C_8T_vs_python": 26.22159276172364
+  },
+  "sph32_f64": {
+   "python_build_s_part4b": 21.95,
+   "nodes": 524160,
+   "C_1_thread_build_s": 6.361557018994063,
+   "table_max_abs_diff_vs_python": 5.551115123125783e-13,
+   "table_n_differing": 1550920,
+   "table_n_values": 1572480,
+   "C_8_thread_build_s": 0.8478930790006416,
+   "speedup_C_1T_vs_python": 3.4504131511299256,
+   "speedup_C_8T_vs_python": 25.88769804073774
+  },
+  "sph48_f32": {
+   "python_build_s_part4b": 58.38,
+   "nodes": 1393920,
+   "C_1_thread_build_s": 16.748613685005694,
+   "table_max_abs_diff_vs_python": 1.4901161193847656e-08,
+   "table_n_differing": 4,
+   "table_n_values": 4181760,
+   "C_8_thread_build_s": 2.1678789309953572,
+   "speedup_C_1T_vs_python": 3.4856616253717214,
+   "speedup_C_8T_vs_python": 26.9295481243482
+  }
+ },
+ "jacobian": {
+  "description": "Analytical 3x3 Jacobian d a / d r of the tricubic shell (derivatives of the Catmull-Rom basis + chain rule from (xi, lat, lon) to PA Cartesian), 100 points at 95-105 km altitude, 84 at |lat| < 85 deg, 8 at 85-89.8 deg, 8 at 89.8-89.99 deg. Reference: 4th-order central finite differences of the shell's own acceleration (best of h = 1e-2, 3e-3, 1e-3 km).",
+  "shells": {
+   "sph32_cub_f32": {
+    "vs_fd_of_shell_max_rel": 9.618045408131138e-08,
+    "vs_fd_of_shell_median_rel": 3.6482103145922976e-11,
+    "vs_fd_of_shell_max_rel_lat_below_85": 1.5276969161359657e-10,
+    "vs_fd_of_shell_max_rel_near_poles": 9.618045408131138e-08,
+    "residual_gradient_vs_direct_grail50_median_rel": 0.08081081365358805,
+    "residual_gradient_vs_direct_grail50_max_rel": 0.5367297855969115,
+    "total_gradient_incl_monopole_vs_direct_grail50_median_rel": 0.00016547376253540604,
+    "total_gradient_incl_monopole_vs_direct_grail50_max_rel": 0.0010605983598873472
+   },
+   "sph48_cub_f32": {
+    "vs_fd_of_shell_max_rel": 2.476497417609205e-07,
+    "vs_fd_of_shell_median_rel": 3.460259426484189e-11,
+    "vs_fd_of_shell_max_rel_lat_below_85": 1.6045440273006947e-10,
+    "vs_fd_of_shell_max_rel_near_poles": 2.476497417609205e-07,
+    "residual_gradient_vs_direct_grail50_median_rel": 0.03295367144556164,
+    "residual_gradient_vs_direct_grail50_max_rel": 0.4786874691042215,
+    "total_gradient_incl_monopole_vs_direct_grail50_median_rel": 6.125373830121486e-05,
+    "total_gradient_incl_monopole_vs_direct_grail50_max_rel": 0.0009923585682576326
+   }
+  },
+  "along_perigee_LLO_sph32_cub_f32": {
+   "n_samples": 1001,
+   "max_abs_pa_latitude_deg": 89.83918583842454,
+   "vs_fd_of_shell_max_rel": 3.414779983085522e-07,
+   "vs_fd_of_shell_median_rel": 3.543042830815984e-11
+  },
+  "icrf_rotation_check_max_rel": 9.964075460301747e-07,
+  "pole_note": "The tensor-product spherical interpolant is continuous but not differentiable exactly on the polar axis (one-sided Cartesian derivatives differ), so the analytical Jacobian is a directional limit there; the sampled LLO passes within ~5 km of the axis (|lat| <= 89.84 deg) where the agreement stays below 1e-6."
+ },
+ "runtime": {
+  "units": "ms per 100 RK4 steps of the full Part 4b DE440 dynamics (best of 5 after warm-up), ephemeris pre-sampled at the RK4 stage epochs",
+  "single_thread": {
+   "direct_grail_L20": [
+    {
+     "M": 1,
+     "ms_per_100_rk4_steps": 0.8428,
+     "ns_per_spacecraft_rk4_step": 8428.0
+    },
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 168.0276,
+     "ns_per_spacecraft_rk4_step": 8401.38
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 834.5555,
+     "ns_per_spacecraft_rk4_step": 8345.555
+    },
+    {
+     "M": 10000,
+     "ms_per_100_rk4_steps": 8437.0122,
+     "ns_per_spacecraft_rk4_step": 8437.0122
+    }
+   ],
+   "direct_grail_L30": [
+    {
+     "M": 1,
+     "ms_per_100_rk4_steps": 1.8009,
+     "ns_per_spacecraft_rk4_step": 18009.0
+    },
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 357.7194,
+     "ns_per_spacecraft_rk4_step": 17885.97
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 1791.3525,
+     "ns_per_spacecraft_rk4_step": 17913.525
+    },
+    {
+     "M": 10000,
+     "ms_per_100_rk4_steps": 18428.4909,
+     "ns_per_spacecraft_rk4_step": 18428.4909
+    }
+   ],
+   "direct_grail_L50": [
+    {
+     "M": 1,
+     "ms_per_100_rk4_steps": 4.7221,
+     "ns_per_spacecraft_rk4_step": 47221.0
+    },
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 950.4856,
+     "ns_per_spacecraft_rk4_step": 47524.28
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 4729.4315,
+     "ns_per_spacecraft_rk4_step": 47294.315
+    },
+    {
+     "M": 10000,
+     "ms_per_100_rk4_steps": 47499.489,
+     "ns_per_spacecraft_rk4_step": 47499.489
+    }
+   ],
+   "direct_grail_L100": [
+    {
+     "M": 1,
+     "ms_per_100_rk4_steps": 18.125,
+     "ns_per_spacecraft_rk4_step": 181250.0
+    },
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 3646.0838,
+     "ns_per_spacecraft_rk4_step": 182304.19
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 18248.6271,
+     "ns_per_spacecraft_rk4_step": 182486.271
+    },
+    {
+     "M": 10000,
+     "ms_per_100_rk4_steps": 182957.4959,
+     "ns_per_spacecraft_rk4_step": 182957.4959
+    }
+   ],
+   "sph32_tri_f32": [
+    {
+     "M": 1,
+     "ms_per_100_rk4_steps": 0.0645,
+     "ns_per_spacecraft_rk4_step": 645.0
+    },
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 11.416,
+     "ns_per_spacecraft_rk4_step": 570.8
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 58.7687,
+     "ns_per_spacecraft_rk4_step": 587.687
+    },
+    {
+     "M": 10000,
+     "ms_per_100_rk4_steps": 602.2442,
+     "ns_per_spacecraft_rk4_step": 602.2442
+    }
+   ],
+   "sph32_cub_f32": [
+    {
+     "M": 1,
+     "ms_per_100_rk4_steps": 0.0927,
+     "ns_per_spacecraft_rk4_step": 927.0
+    },
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 18.4187,
+     "ns_per_spacecraft_rk4_step": 920.935
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 94.8817,
+     "ns_per_spacecraft_rk4_step": 948.817
+    },
+    {
+     "M": 10000,
+     "ms_per_100_rk4_steps": 969.3351,
+     "ns_per_spacecraft_rk4_step": 969.3351
+    }
+   ],
+   "sph48_cub_f32": [
+    {
+     "M": 1,
+     "ms_per_100_rk4_steps": 0.0925,
+     "ns_per_spacecraft_rk4_step": 925.0
+    },
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 18.4336,
+     "ns_per_spacecraft_rk4_step": 921.68
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 95.2852,
+     "ns_per_spacecraft_rk4_step": 952.852
+    },
+    {
+     "M": 10000,
+     "ms_per_100_rk4_steps": 967.3998,
+     "ns_per_spacecraft_rk4_step": 967.3998
+    }
+   ],
+   "sph32_cub_f64": [
+    {
+     "M": 1,
+     "ms_per_100_rk4_steps": 0.0851,
+     "ns_per_spacecraft_rk4_step": 851.0
+    },
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 16.9242,
+     "ns_per_spacecraft_rk4_step": 846.21
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 87.9496,
+     "ns_per_spacecraft_rk4_step": 879.496
+    },
+    {
+     "M": 10000,
+     "ms_per_100_rk4_steps": 896.1472,
+     "ns_per_spacecraft_rk4_step": 896.1472
+    }
+   ],
+   "sph32_cub_f32_with_jacobian": [
+    {
+     "M": 1,
+     "ms_per_100_rk4_steps": 3.5381,
+     "ns_per_spacecraft_rk4_step": 35381.0
+    },
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 35.2794,
+     "ns_per_spacecraft_rk4_step": 1763.97
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 168.9196,
+     "ns_per_spacecraft_rk4_step": 1689.196
+    },
+    {
+     "M": 10000,
+     "ms_per_100_rk4_steps": 1693.5451,
+     "ns_per_spacecraft_rk4_step": 1693.5451
+    }
+   ],
+   "sph48_cub_f32_with_jacobian": [
+    {
+     "M": 1,
+     "ms_per_100_rk4_steps": 3.49,
+     "ns_per_spacecraft_rk4_step": 34900.0
+    },
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 35.5746,
+     "ns_per_spacecraft_rk4_step": 1778.73
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 177.4966,
+     "ns_per_spacecraft_rk4_step": 1774.966
+    },
+    {
+     "M": 10000,
+     "ms_per_100_rk4_steps": 1761.3679,
+     "ns_per_spacecraft_rk4_step": 1761.3679
+    }
+   ],
+   "direct_grail_L50_with_jacobian": [
+    {
+     "M": 1,
+     "ms_per_100_rk4_steps": 36.5749,
+     "ns_per_spacecraft_rk4_step": 365749.0
+    },
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 6632.3578,
+     "ns_per_spacecraft_rk4_step": 331617.89
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 33001.4603,
+     "ns_per_spacecraft_rk4_step": 330014.603
+    },
+    {
+     "M": 10000,
+     "ms_per_100_rk4_steps": 331418.6905,
+     "ns_per_spacecraft_rk4_step": 331418.6905
+    }
+   ]
+  },
+  "openmp": {
+   "direct_grail_L20": [
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 29.7281,
+     "ns_per_spacecraft_rk4_step": 1486.405,
+     "craft_steps_per_s": 672764.1524349017
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 148.3209,
+     "ns_per_spacecraft_rk4_step": 1483.209,
+     "craft_steps_per_s": 674213.8161243628
+    },
+    {
+     "M": 10000,
+     "ms_per_100_rk4_steps": 1180.4645,
+     "ns_per_spacecraft_rk4_step": 1180.4645,
+     "craft_steps_per_s": 847124.1617176967
+    }
+   ],
+   "direct_grail_L30": [
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 63.5962,
+     "ns_per_spacecraft_rk4_step": 3179.81,
+     "craft_steps_per_s": 314484.1987414342
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 266.3779,
+     "ns_per_spacecraft_rk4_step": 2663.779,
+     "craft_steps_per_s": 375406.5183335404
+    },
+    {
+     "M": 10000,
+     "ms_per_100_rk4_steps": 2398.3165,
+     "ns_per_spacecraft_rk4_step": 2398.3165,
+     "craft_steps_per_s": 416959.1461343822
+    }
+   ],
+   "direct_grail_L50": [
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 122.9612,
+     "ns_per_spacecraft_rk4_step": 6148.06,
+     "craft_steps_per_s": 162652.9344215899
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 630.0243,
+     "ns_per_spacecraft_rk4_step": 6300.243,
+     "craft_steps_per_s": 158724.0365173216
+    },
+    {
+     "M": 10000,
+     "ms_per_100_rk4_steps": 6349.8451,
+     "ns_per_spacecraft_rk4_step": 6349.8451,
+     "craft_steps_per_s": 157484.15658202436
+    }
+   ],
+   "direct_grail_L100": [
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 483.4707,
+     "ns_per_spacecraft_rk4_step": 24173.535,
+     "craft_steps_per_s": 41367.553400857585
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 2461.8229,
+     "ns_per_spacecraft_rk4_step": 24618.229,
+     "craft_steps_per_s": 40620.30619668052
+    },
+    {
+     "M": 10000,
+     "ms_per_100_rk4_steps": 25540.0776,
+     "ns_per_spacecraft_rk4_step": 25540.0776,
+     "craft_steps_per_s": 39154.148850354315
+    }
+   ],
+   "sph32_tri_f32": [
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 1.7118,
+     "ns_per_spacecraft_rk4_step": 85.59,
+     "craft_steps_per_s": 11683607.89811894
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 7.0206,
+     "ns_per_spacecraft_rk4_step": 70.206,
+     "craft_steps_per_s": 14243796.826482067
+    },
+    {
+     "M": 10000,
+     "ms_per_100_rk4_steps": 77.6819,
+     "ns_per_spacecraft_rk4_step": 77.6819,
+     "craft_steps_per_s": 12873011.602445358
+    }
+   ],
+   "sph32_cub_f32": [
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 2.6714,
+     "ns_per_spacecraft_rk4_step": 133.57,
+     "craft_steps_per_s": 7486711.08781912
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 11.4763,
+     "ns_per_spacecraft_rk4_step": 114.763,
+     "craft_steps_per_s": 8713609.787126513
+    },
+    {
+     "M": 10000,
+     "ms_per_100_rk4_steps": 124.3493,
+     "ns_per_spacecraft_rk4_step": 124.3493,
+     "craft_steps_per_s": 8041862.720578242
+    }
+   ],
+   "sph48_cub_f32": [
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 2.7434,
+     "ns_per_spacecraft_rk4_step": 137.17,
+     "craft_steps_per_s": 7290223.809870963
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 12.7872,
+     "ns_per_spacecraft_rk4_step": 127.872,
+     "craft_steps_per_s": 7820320.32032032
+    },
+    {
+     "M": 10000,
+     "ms_per_100_rk4_steps": 135.6215,
+     "ns_per_spacecraft_rk4_step": 135.6215,
+     "craft_steps_per_s": 7373462.1722956905
+    }
+   ],
+   "sph32_cub_f64": [
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 2.4896,
+     "ns_per_spacecraft_rk4_step": 124.48,
+     "craft_steps_per_s": 8033419.023136248
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 11.2038,
+     "ns_per_spacecraft_rk4_step": 112.038,
+     "craft_steps_per_s": 8925543.11929881
+    },
+    {
+     "M": 10000,
+     "ms_per_100_rk4_steps": 118.312,
+     "ns_per_spacecraft_rk4_step": 118.312,
+     "craft_steps_per_s": 8452228.007302726
+    }
+   ],
+   "sph32_cub_f32_with_jacobian": [
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 8.8358,
+     "ns_per_spacecraft_rk4_step": 441.79
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 27.2393,
+     "ns_per_spacecraft_rk4_step": 272.393
+    },
+    {
+     "M": 10000,
+     "ms_per_100_rk4_steps": 238.862,
+     "ns_per_spacecraft_rk4_step": 238.862
+    }
+   ],
+   "direct_grail_L50_with_jacobian": [
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 896.758,
+     "ns_per_spacecraft_rk4_step": 44837.9
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 4477.486,
+     "ns_per_spacecraft_rk4_step": 44774.86
+    },
+    {
+     "M": 10000,
+     "ms_per_100_rk4_steps": 46375.065,
+     "ns_per_spacecraft_rk4_step": 46375.065
+    }
+   ]
+  },
+  "lunar_only_single_thread": {
+   "direct_grail_L20": [
+    {
+     "M": 1,
+     "ns_per_spacecraft_evaluation": 10540.0
+    },
+    {
+     "M": 200,
+     "ns_per_spacecraft_evaluation": 2100.9
+    },
+    {
+     "M": 1000,
+     "ns_per_spacecraft_evaluation": 2272.1
+    },
+    {
+     "M": 10000,
+     "ns_per_spacecraft_evaluation": 2045.5
+    }
+   ],
+   "direct_grail_L30": [
+    {
+     "M": 1,
+     "ns_per_spacecraft_evaluation": 14008.0
+    },
+    {
+     "M": 200,
+     "ns_per_spacecraft_evaluation": 4435.9
+    },
+    {
+     "M": 1000,
+     "ns_per_spacecraft_evaluation": 4406.4
+    },
+    {
+     "M": 10000,
+     "ns_per_spacecraft_evaluation": 4420.0
+    }
+   ],
+   "direct_grail_L50": [
+    {
+     "M": 1,
+     "ns_per_spacecraft_evaluation": 28934.0
+    },
+    {
+     "M": 200,
+     "ns_per_spacecraft_evaluation": 11768.7
+    },
+    {
+     "M": 1000,
+     "ns_per_spacecraft_evaluation": 12353.7
+    },
+    {
+     "M": 10000,
+     "ns_per_spacecraft_evaluation": 13463.6
+    }
+   ],
+   "direct_grail_L100": [
+    {
+     "M": 1,
+     "ns_per_spacecraft_evaluation": 54838.0
+    },
+    {
+     "M": 200,
+     "ns_per_spacecraft_evaluation": 45437.1
+    },
+    {
+     "M": 1000,
+     "ns_per_spacecraft_evaluation": 45719.6
+    },
+    {
+     "M": 10000,
+     "ns_per_spacecraft_evaluation": 45504.8
+    }
+   ],
+   "sph32_tri_f32": [
+    {
+     "M": 1,
+     "ns_per_spacecraft_evaluation": 9015.0
+    },
+    {
+     "M": 200,
+     "ns_per_spacecraft_evaluation": 148.4
+    },
+    {
+     "M": 1000,
+     "ns_per_spacecraft_evaluation": 131.6
+    },
+    {
+     "M": 10000,
+     "ns_per_spacecraft_evaluation": 136.1
+    }
+   ],
+   "sph32_cub_f32": [
+    {
+     "M": 1,
+     "ns_per_spacecraft_evaluation": 8720.0
+    },
+    {
+     "M": 200,
+     "ns_per_spacecraft_evaluation": 274.9
+    },
+    {
+     "M": 1000,
+     "ns_per_spacecraft_evaluation": 246.2
+    },
+    {
+     "M": 10000,
+     "ns_per_spacecraft_evaluation": 229.1
+    }
+   ],
+   "sph48_cub_f32": [
+    {
+     "M": 1,
+     "ns_per_spacecraft_evaluation": 9053.0
+    },
+    {
+     "M": 200,
+     "ns_per_spacecraft_evaluation": 247.9
+    },
+    {
+     "M": 1000,
+     "ns_per_spacecraft_evaluation": 234.7
+    },
+    {
+     "M": 10000,
+     "ns_per_spacecraft_evaluation": 239.0
+    }
+   ],
+   "sph32_cub_f32_with_jacobian": [
+    {
+     "M": 1,
+     "ns_per_spacecraft_evaluation": 11632.0
+    },
+    {
+     "M": 200,
+     "ns_per_spacecraft_evaluation": 436.9
+    },
+    {
+     "M": 1000,
+     "ns_per_spacecraft_evaluation": 404.4
+    },
+    {
+     "M": 10000,
+     "ns_per_spacecraft_evaluation": 403.9
+    }
+   ],
+   "direct_grail_L50_with_fd_jacobian": [
+    {
+     "M": 1,
+     "ns_per_spacecraft_evaluation": 25045.0
+    },
+    {
+     "M": 200,
+     "ns_per_spacecraft_evaluation": 13588.8
+    },
+    {
+     "M": 1000,
+     "ns_per_spacecraft_evaluation": 13624.8
+    },
+    {
+     "M": 10000,
+     "ns_per_spacecraft_evaluation": 13659.6
+    }
+   ]
+  },
+  "openmp_thread_scaling_M10000": {
+   "direct_grail_L50": [
+    {
+     "threads": 1,
+     "ms_per_100_rk4_steps": 47588.57423099835
+    },
+    {
+     "threads": 2,
+     "ms_per_100_rk4_steps": 23941.16683700122
+    },
+    {
+     "threads": 4,
+     "ms_per_100_rk4_steps": 12036.752006002644
+    },
+    {
+     "threads": 8,
+     "ms_per_100_rk4_steps": 6849.9743190041045
+    }
+   ],
+   "sph32_cub_f32": [
+    {
+     "threads": 1,
+     "ms_per_100_rk4_steps": 913.8286769957631
+    },
+    {
+     "threads": 2,
+     "ms_per_100_rk4_steps": 462.54085499822395
+    },
+    {
+     "threads": 4,
+     "ms_per_100_rk4_steps": 230.24681999959284
+    },
+    {
+     "threads": 8,
+     "ms_per_100_rk4_steps": 156.38601099635707
+    }
+   ],
+   "sph32_tri_f32": [
+    {
+     "threads": 1,
+     "ms_per_100_rk4_steps": 575.807604000147
+    },
+    {
+     "threads": 2,
+     "ms_per_100_rk4_steps": 287.71852600038983
+    },
+    {
+     "threads": 4,
+     "ms_per_100_rk4_steps": 204.5160659981775
+    },
+    {
+     "threads": 8,
+     "ms_per_100_rk4_steps": 104.08471399568953
+    }
+   ]
+  },
+  "full_24h_wall_s": {
+   "single_thread|direct_grail_L50|1000": 193.581,
+   "single_thread|direct_grail_L50|10000": 1952.257,
+   "single_thread|sph32_tri_f32|1000": 2.452,
+   "single_thread|sph32_tri_f32|10000": 24.364,
+   "single_thread|sph32_cub_f32|1000": 3.828,
+   "single_thread|sph32_cub_f32|10000": 40.311,
+   "single_thread|sph48_cub_f32|1000": 4.093,
+   "single_thread|sph48_cub_f32|10000": 39.988,
+   "openmp|direct_grail_L50|1000": 27.443,
+   "openmp|direct_grail_L50|10000": 262.208,
+   "openmp|sph32_tri_f32|1000": 0.413,
+   "openmp|sph32_tri_f32|10000": 3.292,
+   "openmp|sph32_cub_f32|1000": 0.649,
+   "openmp|sph32_cub_f32|10000": 5.431,
+   "openmp|sph48_cub_f32|1000": 0.569,
+   "openmp|sph48_cub_f32|10000": 5.328
+  },
+  "ephemeris_presampling_s_24h": 0.28253430600307183,
+  "full_24h_note": "single wall-clock run each (not best-of-N); includes DE440/PA table lookups already pre-sampled"
+ },
+ "numpy_comparison": {
+  "part4b_recorded": {
+   "direct_grail_L20": {
+    "1": 761.5172080113553,
+    "200": 1252.1262120135361,
+    "1000": 3031.6019599922583
+   },
+   "direct_grail_L30": {
+    "1": 1431.5922239911743,
+    "200": 2488.8217040133895,
+    "1000": 6471.956999994291
+   },
+   "direct_grail_L50": {
+    "1": 3372.109648000333,
+    "200": 5966.8092759966385,
+    "1000": 17396.65528999467
+   },
+   "nested_spherical_trilinear_f32": {
+    "1": 77.2432240046328,
+    "200": 114.49613999866416,
+    "1000": 223.3153039996978
+   },
+   "nested_spherical_tricubic_f32": {
+    "1": 231.61842000263277,
+    "200": 372.8879199916264,
+    "1000": 929.0721439901972
+   }
+  },
+  "numpy_rerun_today": {
+   "direct_grail_L20": {
+    "1": 748.3615039964207,
+    "200": 1202.1109680063091,
+    "1000": 3147.403670009226,
+    "10000": 27774.766629954684
+   },
+   "direct_grail_L30": {
+    "1": 1440.8057400141843,
+    "200": 2439.3950200174004,
+    "1000": 6680.019390041707,
+    "10000": 64325.18428999174
+   },
+   "direct_grail_L50": {
+    "1": 3609.014924004441,
+    "200": 6179.89379199571,
+    "1000": 18431.26031999418,
+    "10000": 167972.6527100138
+   },
+   "direct_grail_L100": {
+    "1": 12892.546868009958,
+    "200": 24161.76796401851,
+    "1000": 79226.80128001957,
+    "10000": 627870.0332500011
+   },
+   "nested_spherical_trilinear_f32": {
+    "1": 77.58495199959725,
+    "200": 118.07233997387812,
+    "1000": 226.51075597968884,
+    "10000": 1506.9021320086904
+   },
+   "nested_spherical_tricubic_f32": {
+    "1": 231.5343240043148,
+    "200": 375.7956000044942,
+    "1000": 880.8365759905427,
+    "10000": 6688.049496005988
+   },
+   "nested_spherical_fine_tricubic_f32": {
+    "1": 231.60797197488134,
+    "200": 381.7205599916633,
+    "1000": 934.6961000119336,
+    "10000": 7397.690432000672
+   }
+  }
+ },
+ "speedup_tables": {
+  "C_speedup_over_direct": {
+   "sph32_tri_f32_vs_direct_grail_L20": [
+    {
+     "M": 1,
+     "shell": "sph32_tri_f32",
+     "direct": "direct_grail_L20",
+     "C_1T": 13.066666666666666,
+     "numpy_rerun": 9.64570428554632
+    },
+    {
+     "M": 200,
+     "shell": "sph32_tri_f32",
+     "direct": "direct_grail_L20",
+     "C_1T": 14.718605466012614,
+     "numpy_rerun": 10.181139530835585,
+     "C_openmp": 17.366573197803483
+    },
+    {
+     "M": 1000,
+     "shell": "sph32_tri_f32",
+     "direct": "direct_grail_L20",
+     "C_1T": 14.200679953784924,
+     "numpy_rerun": 13.895162092397294,
+     "C_openmp": 21.126527647209638
+    },
+    {
+     "M": 10000,
+     "shell": "sph32_tri_f32",
+     "direct": "direct_grail_L20",
+     "C_1T": 14.009287594633538,
+     "numpy_rerun": 18.431699073204644,
+     "C_openmp": 15.196133204774858
+    }
+   ],
+   "sph32_tri_f32_vs_direct_grail_L30": [
+    {
+     "M": 1,
+     "shell": "sph32_tri_f32",
+     "direct": "direct_grail_L30",
+     "C_1T": 27.92093023255814,
+     "numpy_rerun": 18.570685460006
+    },
+    {
+     "M": 200,
+     "shell": "sph32_tri_f32",
+     "direct": "direct_grail_L30",
+     "C_1T": 31.334915907498246,
+     "numpy_rerun": 20.660173420439392,
+     "C_openmp": 37.15165323051759
+    },
+    {
+     "M": 1000,
+     "shell": "sph32_tri_f32",
+     "direct": "direct_grail_L30",
+     "C_1T": 30.481404216870544,
+     "numpy_rerun": 29.490958878088346,
+     "C_openmp": 37.94232686664957
+    },
+    {
+     "M": 10000,
+     "shell": "sph32_tri_f32",
+     "direct": "direct_grail_L30",
+     "C_1T": 30.59969842797988,
+     "numpy_rerun": 42.68703515884386,
+     "C_openmp": 30.87355613083614
+    }
+   ],
+   "sph32_tri_f32_vs_direct_grail_L50": [
+    {
+     "M": 1,
+     "shell": "sph32_tri_f32",
+     "direct": "direct_grail_L50",
+     "C_1T": 73.2108527131783,
+     "numpy_rerun": 46.51694472947764
+    },
+    {
+     "M": 200,
+     "shell": "sph32_tri_f32",
+     "direct": "direct_grail_L50",
+     "C_1T": 83.25907498248073,
+     "numpy_rerun": 52.3398942831397,
+     "C_openmp": 71.83152237410913
+    },
+    {
+     "M": 1000,
+     "shell": "sph32_tri_f32",
+     "direct": "direct_grail_L50",
+     "C_1T": 80.47534657053839,
+     "numpy_rerun": 81.3703536517573,
+     "C_openmp": 89.73938124946586
+    },
+    {
+     "M": 10000,
+     "shell": "sph32_tri_f32",
+     "direct": "direct_grail_L50",
+     "C_1T": 78.87081187332315,
+     "numpy_rerun": 111.46885331305981,
+     "C_openmp": 81.7416296460308
+    }
+   ],
+   "sph32_tri_f32_vs_direct_grail_L100": [
+    {
+     "M": 1,
+     "shell": "sph32_tri_f32",
+     "direct": "direct_grail_L100",
+     "C_1T": 281.0077519379845,
+     "numpy_rerun": 166.17329180118438
+    },
+    {
+     "M": 200,
+     "shell": "sph32_tri_f32",
+     "direct": "direct_grail_L100",
+     "C_1T": 319.38365451997197,
+     "numpy_rerun": 204.6352936628847,
+     "C_openmp": 282.43410445145463
+    },
+    {
+     "M": 1000,
+     "shell": "sph32_tri_f32",
+     "direct": "direct_grail_L100",
+     "C_1T": 310.51609275005234,
+     "numpy_rerun": 349.77059229418586,
+     "C_openmp": 350.65705210380884
+    },
+    {
+     "M": 10000,
+     "shell": "sph32_tri_f32",
+     "direct": "direct_grail_L100",
+     "C_1T": 303.79287322318754,
+     "numpy_rerun": 416.6627811542443,
+     "C_openmp": 328.7777152721548
+    }
+   ],
+   "sph32_cub_f32_vs_direct_grail_L20": [
+    {
+     "M": 1,
+     "shell": "sph32_cub_f32",
+     "direct": "direct_grail_L20",
+     "C_1T": 9.091693635382954,
+     "numpy_rerun": 3.2321838553080986
+    },
+    {
+     "M": 200,
+     "shell": "sph32_cub_f32",
+     "direct": "direct_grail_L20",
+     "C_1T": 9.122663380151694,
+     "numpy_rerun": 3.1988425835532213,
+     "C_openmp": 11.12828479448978
+    },
+    {
+     "M": 1000,
+     "shell": "sph32_cub_f32",
+     "direct": "direct_grail_L20",
+     "C_1T": 8.79574775747062,
+     "numpy_rerun": 3.573198202481341,
+     "C_openmp": 12.924104458754128
+    },
+    {
+     "M": 10000,
+     "shell": "sph32_cub_f32",
+     "direct": "direct_grail_L20",
+     "C_1T": 8.703916942654814,
+     "numpy_rerun": 4.15289489806279,
+     "C_openmp": 9.493133455516034
+    }
+   ],
+   "sph32_cub_f32_vs_direct_grail_L30": [
+    {
+     "M": 1,
+     "shell": "sph32_cub_f32",
+     "direct": "direct_grail_L30",
+     "C_1T": 19.427184466019416,
+     "numpy_rerun": 6.222860244200051
+    },
+    {
+     "M": 200,
+     "shell": "sph32_cub_f32",
+     "direct": "direct_grail_L30",
+     "C_1T": 19.421533550141973,
+     "numpy_rerun": 6.49128148383916,
+     "C_openmp": 23.80631878415812
+    },
+    {
+     "M": 1000,
+     "shell": "sph32_cub_f32",
+     "direct": "direct_grail_L30",
+     "C_1T": 18.879852489995436,
+     "numpy_rerun": 7.583721625693968,
+     "C_openmp": 23.211130765142077
+    },
+    {
+     "M": 10000,
+     "shell": "sph32_cub_f32",
+     "direct": "direct_grail_L30",
+     "C_1T": 19.011475907557667,
+     "numpy_rerun": 9.617928863774987,
+     "C_openmp": 19.286932053497686
+    }
+   ],
+   "sph32_cub_f32_vs_direct_grail_L50": [
+    {
+     "M": 1,
+     "shell": "sph32_cub_f32",
+     "direct": "direct_grail_L50",
+     "C_1T": 50.939590075512406,
+     "numpy_rerun": 15.587386187877632
+    },
+    {
+     "M": 200,
+     "shell": "sph32_cub_f32",
+     "direct": "direct_grail_L50",
+     "C_1T": 51.60438033085939,
+     "numpy_rerun": 16.44482743257719,
+     "C_openmp": 46.028748970577226
+    },
+    {
+     "M": 1000,
+     "shell": "sph32_cub_f32",
+     "direct": "direct_grail_L50",
+     "C_1T": 49.845560313527265,
+     "numpy_rerun": 20.924721818309315,
+     "C_openmp": 54.897859066075306
+    },
+    {
+     "M": 10000,
+     "shell": "sph32_cub_f32",
+     "direct": "direct_grail_L50",
+     "C_1T": 49.002134555944586,
+     "numpy_rerun": 25.115342344628996,
+     "C_openmp": 51.064582591136414
+    }
+   ],
+   "sph32_cub_f32_vs_direct_grail_L100": [
+    {
+     "M": 1,
+     "shell": "sph32_cub_f32",
+     "direct": "direct_grail_L100",
+     "C_1T": 195.5231930960086,
+     "numpy_rerun": 55.68309115053583
+    },
+    {
+     "M": 200,
+     "shell": "sph32_cub_f32",
+     "direct": "direct_grail_L100",
+     "C_1T": 197.9555451796272,
+     "numpy_rerun": 64.29497302184899,
+     "C_openmp": 180.98027251628358
+    },
+    {
+     "M": 1000,
+     "shell": "sph32_cub_f32",
+     "direct": "direct_grail_L100",
+     "C_1T": 192.33031343241112,
+     "numpy_rerun": 89.94494942597639,
+     "C_openmp": 214.51364115612176
+    },
+    {
+     "M": 10000,
+     "shell": "sph32_cub_f32",
+     "direct": "direct_grail_L100",
+     "C_1T": 188.74535328391596,
+     "numpy_rerun": 93.87939392867182,
+     "C_openmp": 205.3897979321154
+    }
+   ],
+   "sph48_cub_f32_vs_direct_grail_L20": [
+    {
+     "M": 1,
+     "shell": "sph48_cub_f32",
+     "direct": "direct_grail_L20",
+     "C_1T": 9.11135135135135,
+     "numpy_rerun": 3.231156067795382
+    },
+    {
+     "M": 200,
+     "shell": "sph48_cub_f32",
+     "direct": "direct_grail_L20",
+     "C_1T": 9.115289471400054,
+     "numpy_rerun": 3.149191041825368,
+     "C_openmp": 10.83622512211125
+    },
+    {
+     "M": 1000,
+     "shell": "sph48_cub_f32",
+     "direct": "direct_grail_L20",
+     "C_1T": 8.758500795506542,
+     "numpy_rerun": 3.3673015967104623,
+     "C_openmp": 11.599169481981981
+    },
+    {
+     "M": 10000,
+     "shell": "sph48_cub_f32",
+     "direct": "direct_grail_L20",
+     "C_1T": 8.72132927875321,
+     "numpy_rerun": 3.754518641359682,
+     "C_openmp": 8.704110336487947
+    }
+   ],
+   "sph48_cub_f32_vs_direct_grail_L30": [
+    {
+     "M": 1,
+     "shell": "sph48_cub_f32",
+     "direct": "direct_grail_L30",
+     "C_1T": 19.469189189189187,
+     "numpy_rerun": 6.22088146504061
+    },
+    {
+     "M": 200,
+     "shell": "sph48_cub_f32",
+     "direct": "direct_grail_L30",
+     "C_1T": 19.40583499696207,
+     "numpy_rerun": 6.3905256244795305,
+     "C_openmp": 23.18152657286579
+    },
+    {
+     "M": 1000,
+     "shell": "sph48_cub_f32",
+     "direct": "direct_grail_L30",
+     "C_1T": 18.799902818066183,
+     "numpy_rerun": 7.146728642557106,
+     "C_openmp": 20.83160504254254
+    },
+    {
+     "M": 10000,
+     "shell": "sph48_cub_f32",
+     "direct": "direct_grail_L30",
+     "C_1T": 19.04950869330343,
+     "numpy_rerun": 8.695306309620106,
+     "C_openmp": 17.6838959899426
+    }
+   ],
+   "sph48_cub_f32_vs_direct_grail_L50": [
+    {
+     "M": 1,
+     "shell": "sph48_cub_f32",
+     "direct": "direct_grail_L50",
+     "C_1T": 51.049729729729734,
+     "numpy_rerun": 15.582429625504648
+    },
+    {
+     "M": 200,
+     "shell": "sph48_cub_f32",
+     "direct": "direct_grail_L50",
+     "C_1T": 51.5626681711657,
+     "numpy_rerun": 16.18957541121358,
+     "C_openmp": 44.82073339651528
+    },
+    {
+     "M": 1000,
+     "shell": "sph48_cub_f32",
+     "direct": "direct_grail_L50",
+     "C_1T": 49.63448153543257,
+     "numpy_rerun": 19.71898708014173,
+     "C_openmp": 49.26991835585586
+    },
+    {
+     "M": 10000,
+     "shell": "sph48_cub_f32",
+     "direct": "direct_grail_L50",
+     "C_1T": 49.10016417204138,
+     "numpy_rerun": 22.706093780756696,
+     "C_openmp": 46.82034264478715
+    }
+   ],
+   "sph48_cub_f32_vs_direct_grail_L100": [
+    {
+     "M": 1,
+     "shell": "sph48_cub_f32",
+     "direct": "direct_grail_L100",
+     "C_1T": 195.94594594594594,
+     "numpy_rerun": 55.6653847364468
+    },
+    {
+     "M": 200,
+     "shell": "sph48_cub_f32",
+     "direct": "direct_grail_L100",
+     "C_1T": 197.79553641176983,
+     "numpy_rerun": 63.2970043964784,
+     "C_openmp": 176.23048042574908
+    },
+    {
+     "M": 1000,
+     "shell": "sph48_cub_f32",
+     "direct": "direct_grail_L100",
+     "C_1T": 191.51586080524572,
+     "numpy_rerun": 84.76209677028507,
+     "C_openmp": 192.522436498999
+    },
+    {
+     "M": 10000,
+     "shell": "sph48_cub_f32",
+     "direct": "direct_grail_L100",
+     "C_1T": 189.12294162144752,
+     "numpy_rerun": 84.87379122191741,
+     "C_openmp": 188.31879606109652
+    }
+   ]
+  },
+  "numpy_to_C_speedup": {
+   "direct_grail_L20": [
+    {
+     "M": 1,
+     "model": "direct_grail_L20",
+     "numpy_rerun_ms": 748.3615039964207,
+     "C_1T_ms": 0.8428,
+     "numpy_to_C_1T": 887.9467299435461,
+     "part4b_recorded_numpy_ms": 761.5172080113553
+    },
+    {
+     "M": 200,
+     "model": "direct_grail_L20",
+     "numpy_rerun_ms": 1202.1109680063091,
+     "C_1T_ms": 168.0276,
+     "numpy_to_C_1T": 7.154247088015952,
+     "part4b_recorded_numpy_ms": 1252.1262120135361,
+     "C_openmp_ms": 29.7281,
+     "numpy_to_C_openmp": 40.43685832617319
+    },
+    {
+     "M": 1000,
+     "model": "direct_grail_L20",
+     "numpy_rerun_ms": 3147.403670009226,
+     "C_1T_ms": 834.5555,
+     "numpy_to_C_1T": 3.771353337206724,
+     "part4b_recorded_numpy_ms": 3031.6019599922583,
+     "C_openmp_ms": 148.3209,
+     "numpy_to_C_openmp": 21.22023039240745
+    },
+    {
+     "M": 10000,
+     "model": "direct_grail_L20",
+     "numpy_rerun_ms": 27774.766629954684,
+     "C_1T_ms": 8437.0122,
+     "numpy_to_C_1T": 3.292014515512338,
+     "C_openmp_ms": 1180.4645,
+     "numpy_to_C_openmp": 23.528675898305018
+    }
+   ],
+   "direct_grail_L30": [
+    {
+     "M": 1,
+     "model": "direct_grail_L30",
+     "numpy_rerun_ms": 1440.8057400141843,
+     "C_1T_ms": 1.8009,
+     "numpy_to_C_1T": 800.0476095364453,
+     "part4b_recorded_numpy_ms": 1431.5922239911743
+    },
+    {
+     "M": 200,
+     "model": "direct_grail_L30",
+     "numpy_rerun_ms": 2439.3950200174004,
+     "C_1T_ms": 357.7194,
+     "numpy_to_C_1T": 6.8192975276638625,
+     "part4b_recorded_numpy_ms": 2488.8217040133895,
+     "C_openmp_ms": 63.5962,
+     "numpy_to_C_openmp": 38.35755941420085
+    },
+    {
+     "M": 1000,
+     "model": "direct_grail_L30",
+     "numpy_rerun_ms": 6680.019390041707,
+     "C_1T_ms": 1791.3525,
+     "numpy_to_C_1T": 3.7290367976384924,
+     "part4b_recorded_numpy_ms": 6471.956999994291,
+     "C_openmp_ms": 266.3779,
+     "numpy_to_C_openmp": 25.077228216160975
+    },
+    {
+     "M": 10000,
+     "model": "direct_grail_L30",
+     "numpy_rerun_ms": 64325.18428999174,
+     "C_1T_ms": 18428.4909,
+     "numpy_to_C_1T": 3.490529129001645,
+     "C_openmp_ms": 2398.3165,
+     "numpy_to_C_openmp": 26.82097391649173
+    }
+   ],
+   "direct_grail_L50": [
+    {
+     "M": 1,
+     "model": "direct_grail_L50",
+     "numpy_rerun_ms": 3609.014924004441,
+     "C_1T_ms": 4.7221,
+     "numpy_to_C_1T": 764.2817653172192,
+     "part4b_recorded_numpy_ms": 3372.109648000333
+    },
+    {
+     "M": 200,
+     "model": "direct_grail_L50",
+     "numpy_rerun_ms": 6179.89379199571,
+     "C_1T_ms": 950.4856,
+     "numpy_to_C_1T": 6.501827899334519,
+     "part4b_recorded_numpy_ms": 5966.8092759966385,
+     "C_openmp_ms": 122.9612,
+     "numpy_to_C_openmp": 50.258892984093436
+    },
+    {
+     "M": 1000,
+     "model": "direct_grail_L50",
+     "numpy_rerun_ms": 18431.26031999418,
+     "C_1T_ms": 4729.4315,
+     "numpy_to_C_1T": 3.8971407705120966,
+     "part4b_recorded_numpy_ms": 17396.65528999467,
+     "C_openmp_ms": 630.0243,
+     "numpy_to_C_openmp": 29.254840360910173
+    },
+    {
+     "M": 10000,
+     "model": "direct_grail_L50",
+     "numpy_rerun_ms": 167972.6527100138,
+     "C_1T_ms": 47499.489,
+     "numpy_to_C_1T": 3.536304416033061,
+     "C_openmp_ms": 6349.8451,
+     "numpy_to_C_openmp": 26.45303154088181
+    }
+   ],
+   "direct_grail_L100": [
+    {
+     "M": 1,
+     "model": "direct_grail_L100",
+     "numpy_rerun_ms": 12892.546868009958,
+     "C_1T_ms": 18.125,
+     "numpy_to_C_1T": 711.3129306488253
+    },
+    {
+     "M": 200,
+     "model": "direct_grail_L100",
+     "numpy_rerun_ms": 24161.76796401851,
+     "C_1T_ms": 3646.0838,
+     "numpy_to_C_1T": 6.626772528930495,
+     "C_openmp_ms": 483.4707,
+     "numpy_to_C_openmp": 49.97566132553329
+    },
+    {
+     "M": 1000,
+     "model": "direct_grail_L100",
+     "numpy_rerun_ms": 79226.80128001957,
+     "C_1T_ms": 18248.6271,
+     "numpy_to_C_1T": 4.34152119202543,
+     "C_openmp_ms": 2461.8229,
+     "numpy_to_C_openmp": 32.18216926977955
+    },
+    {
+     "M": 10000,
+     "model": "direct_grail_L100",
+     "numpy_rerun_ms": 627870.0332500011,
+     "C_1T_ms": 182957.4959,
+     "numpy_to_C_1T": 3.43178086342622,
+     "C_openmp_ms": 25540.0776,
+     "numpy_to_C_openmp": 24.58371674054746
+    }
+   ],
+   "sph32_tri_f32": [
+    {
+     "M": 1,
+     "model": "sph32_tri_f32",
+     "numpy_rerun_ms": 77.58495199959725,
+     "C_1T_ms": 0.0645,
+     "numpy_to_C_1T": 1202.8674728619728,
+     "part4b_recorded_numpy_ms": 77.2432240046328
+    },
+    {
+     "M": 200,
+     "model": "sph32_tri_f32",
+     "numpy_rerun_ms": 118.07233997387812,
+     "C_1T_ms": 11.416,
+     "numpy_to_C_1T": 10.342706725111958,
+     "part4b_recorded_numpy_ms": 114.49613999866416,
+     "C_openmp_ms": 1.7118,
+     "numpy_to_C_openmp": 68.97554619340934
+    },
+    {
+     "M": 1000,
+     "model": "sph32_tri_f32",
+     "numpy_rerun_ms": 226.51075597968884,
+     "C_1T_ms": 58.7687,
+     "numpy_to_C_1T": 3.854275421775347,
+     "part4b_recorded_numpy_ms": 223.3153039996978,
+     "C_openmp_ms": 7.0206,
+     "numpy_to_C_openmp": 32.26373187187546
+    },
+    {
+     "M": 10000,
+     "model": "sph32_tri_f32",
+     "numpy_rerun_ms": 1506.9021320086904,
+     "C_1T_ms": 602.2442,
+     "numpy_to_C_1T": 2.5021446981285838,
+     "C_openmp_ms": 77.6819,
+     "numpy_to_C_openmp": 19.39836862909752
+    }
+   ],
+   "sph32_cub_f32": [
+    {
+     "M": 1,
+     "model": "sph32_cub_f32",
+     "numpy_rerun_ms": 231.5343240043148,
+     "C_1T_ms": 0.0927,
+     "numpy_to_C_1T": 2497.6733981047983,
+     "part4b_recorded_numpy_ms": 231.61842000263277
+    },
+    {
+     "M": 200,
+     "model": "sph32_cub_f32",
+     "numpy_rerun_ms": 375.7956000044942,
+     "C_1T_ms": 18.4187,
+     "numpy_to_C_1T": 20.402938318366342,
+     "part4b_recorded_numpy_ms": 372.8879199916264,
+     "C_openmp_ms": 2.6714,
+     "numpy_to_C_openmp": 140.6736542653643
+    },
+    {
+     "M": 1000,
+     "model": "sph32_cub_f32",
+     "numpy_rerun_ms": 880.8365759905427,
+     "C_1T_ms": 94.8817,
+     "numpy_to_C_1T": 9.283524388691841,
+     "part4b_recorded_numpy_ms": 929.0721439901972,
+     "C_openmp_ms": 11.4763,
+     "numpy_to_C_openmp": 76.75266209410199
+    },
+    {
+     "M": 10000,
+     "model": "sph32_cub_f32",
+     "numpy_rerun_ms": 6688.049496005988,
+     "C_1T_ms": 969.3351,
+     "numpy_to_C_1T": 6.899625832187432,
+     "C_openmp_ms": 124.3493,
+     "numpy_to_C_openmp": 53.78437591531265
+    }
+   ],
+   "sph48_cub_f32": [
+    {
+     "M": 1,
+     "model": "sph48_cub_f32",
+     "numpy_rerun_ms": 231.60797197488134,
+     "C_1T_ms": 0.0925,
+     "numpy_to_C_1T": 2503.8699672960147
+    },
+    {
+     "M": 200,
+     "model": "sph48_cub_f32",
+     "numpy_rerun_ms": 381.7205599916633,
+     "C_1T_ms": 18.4336,
+     "numpy_to_C_1T": 20.70786824015186,
+     "C_openmp_ms": 2.7434,
+     "numpy_to_C_openmp": 139.14141575842507
+    },
+    {
+     "M": 1000,
+     "model": "sph48_cub_f32",
+     "numpy_rerun_ms": 934.6961000119336,
+     "C_1T_ms": 95.2852,
+     "numpy_to_C_1T": 9.809457292548409,
+     "C_openmp_ms": 12.7872,
+     "numpy_to_C_openmp": 73.09622904247479
+    },
+    {
+     "M": 10000,
+     "model": "sph48_cub_f32",
+     "numpy_rerun_ms": 7397.690432000672,
+     "C_1T_ms": 967.3998,
+     "numpy_to_C_1T": 7.6469836276590835,
+     "C_openmp_ms": 135.6215,
+     "numpy_to_C_openmp": 54.546590562710726
+    }
+   ]
+  }
+ },
+ "moon_wide_accuracy_from_part4b_diagnostic": {
+  "4a_m_tri": {
+   "min_rms_m": 126.6212868098643,
+   "max_rms_m": 307.9394205357035,
+   "by_longitude": [
+    225.65126177752532,
+    307.9394205357035,
+    126.6212868098643,
+    161.2505456940552,
+    235.73476994814376,
+    223.84887490508856,
+    128.1373009006897,
+    192.305571979374
+   ]
+  },
+  "4a_m_cub": {
+   "min_rms_m": 12.304090959243995,
+   "max_rms_m": 159.7964810332943,
+   "by_longitude": [
+    12.304090959243995,
+    139.99655844867567,
+    102.49865271891984,
+    25.62356877927386,
+    22.895328963314054,
+    159.7964810332943,
+    112.4942741677076,
+    55.73335024666489
+   ]
+  },
+  "4a_f_cub": {
+   "min_rms_m": 5.801033452788852,
+   "max_rms_m": 71.06309969895132,
+   "by_longitude": [
+    5.801033452788852,
+    38.95705733980521,
+    41.59965838077295,
+    12.121157290289544,
+    9.483050803813573,
+    71.06309969895132,
+    46.51634017905543,
+    27.549085104748368
+   ]
+  },
+  "4b_m_tri": {
+   "min_rms_m": 105.60055045913901,
+   "max_rms_m": 346.16676010034746,
+   "by_longitude": [
+    306.0515106571955,
+    280.7334225467527,
+    105.60055045913901,
+    178.36060584274975,
+    221.7397886981869,
+    346.16676010034746,
+    144.25247438159013,
+    188.1706382147487
+   ]
+  },
+  "4b_m_cub": {
+   "min_rms_m": 18.026111873011104,
+   "max_rms_m": 169.57038675842009,
+   "by_longitude": [
+    56.819083636770124,
+    132.51419376096126,
+    83.9608033008391,
+    89.01536606814085,
+    18.026111873011104,
+    169.57038675842009,
+    119.61308314193413,
+    41.00384024151012
+   ]
+  },
+  "4b_f_cub": {
+   "min_rms_m": 10.540033664384897,
+   "max_rms_m": 65.46276895303232,
+   "by_longitude": [
+    33.487476975464496,
+    49.75175019637443,
+    29.172670456875064,
+    50.328349400340585,
+    10.540033664384897,
+    65.46276895303232,
+    54.94614299371006,
+    21.311959595720957
+   ]
+  }
+ },
+ "wasm": {
+  "built": false,
+  "check": "rustc 1.85.1 present but only the x86_64-unknown-linux-gnu std is installed (no wasm32 target); emcc, clang, wasm-ld and zig not installed. No WebAssembly build attempted beyond this check."
+ },
+ "total_seconds": 8706.2
+}

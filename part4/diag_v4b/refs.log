@@ -1,0 +1,59 @@
+perigee 2026 DEC 24 08:28:48 rp design 2716.162109375
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "/workspace/centauri-three-body/diag_v4b/refs.py", line 25, in job
+    rp,vp=llo_pa(lon0); ri,vi=b.pa_to_icrf_state(et,rp,vp); s0=np.concatenate([ri,vi])
+                              ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/workspace/centauri-three-body/pilot_field_v4b.py", line 356, in pa_to_icrf_state
+    X = np.array(sp.sxform("MOON_PA", "J2000", et))
+                 ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/centauri-three-body/.venv/lib/python3.13/site-packages/spiceypy/spiceypy.py", line 158, in with_errcheck
+    check_for_spice_error(f)
+    ~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/workspace/centauri-three-body/.venv/lib/python3.13/site-packages/spiceypy/spiceypy.py", line 141, in check_for_spice_error
+    raise dynamically_instantiate_spiceyerror(
+        short=short, explain=explain, long=long, traceback=traceback
+    )
+spiceypy.utils.exceptions.SpiceDAFBEGGTEND: 
+================================================================================
+
+Toolkit version: CSPICE_N0067
+
+SPICE(DAFBEGGTEND) --
+
+Beginning address (641) greater than ending address (640).
+
+sxform_c --> SXFORM --> FRMCHG --> FRMGET --> TISBOD --> PCKMAT --> PCKR02 --> DAFGDA
+
+================================================================================
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/centauri-three-body/diag_v4b/refs.py", line 43, in <module>
+    with get_context("fork").Pool(8) as p: res=p.map(job,jobs)
+                                               ~~~~~^^^^^^^^^^
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 774, in get
+    raise self._value
+spiceypy.utils.exceptions.SpiceDAFBEGGTEND: 
+================================================================================
+
+Toolkit version: CSPICE_N0067
+
+SPICE(DAFBEGGTEND) --
+
+Beginning address (641) greater than ending address (640).
+
+sxform_c --> SXFORM --> FRMCHG --> FRMGET --> TISBOD --> PCKMAT --> PCKR02 --> DAFGDA
+
+================================================================================

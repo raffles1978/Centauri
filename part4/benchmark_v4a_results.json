@@ -1,0 +1,1199 @@
+{
+ "generated": "2026-12-24 12:48:14 GMT",
+ "platform": "Linux-6.12.115+-x86_64-with-glibc2.41",
+ "numpy": "2.5.5",
+ "constants": {
+  "mu": 0.0121505856,
+  "LU_km": 384400.0,
+  "TU_s": 375190.2619188345,
+  "R_ref_km": 1738.0,
+  "force_model": "CR3BP + Sun + Earth J2 + SRP + GRAIL Moon 50x50"
+ },
+ "grail_verification": {
+  "coefficients": {
+   "model": "GRGM1200A (GGGRX_1200A_SHA.TAB)",
+   "source_url": "https://pds-geosciences.wustl.edu/grail/grail-l-lgrs-5-rdr-v1/grail_1001/shadr/gggrx_1200a_sha.tab",
+   "truncated_file": "data/grail_grgm1200a_deg60.tab",
+   "degree_truncation": 50,
+   "R_ref_km": 1738.0,
+   "GM_header_km3_s2": 4902.8001224453,
+   "normalisation_flag": 1,
+   "normalisation": "fully normalised, geodesy 4-pi (flag 1)",
+   "C20_bar": -9.08843393474243e-05,
+   "J2_unnormalised": 0.00020322356087099962,
+   "C22_bar": 3.46730964706963e-05,
+   "S22_bar": 9.07918983437229e-10,
+   "C22_unnormalised": 2.2381387532074988e-05,
+   "S22_unnormalised": 5.860591837596592e-10,
+   "C30_bar": -3.19733080846104e-06,
+   "C21_bar": 1.46641235502819e-11,
+   "S21_bar": 1.17327642348892e-09,
+   "v3_moon_J2_for_comparison": 0.0002027,
+   "pds_label": {
+    "file": "data/gggrx_1200a_sha.lbl",
+    "data_set_id": "GRAIL-L-LGRS-5-RDR-V1.0",
+    "original_product_id": "GRGM1200A",
+    "product_id": "GGGRX_1200A_SHA.TAB",
+    "product_release_date": "2016-04-01",
+    "reference": "Lemoine et al. 2014, Geophys. Res. Lett., doi:10.1002/2014GL060027",
+    "label_states_fully_normalised_4pi": true,
+    "label_GM_km3_s2": 4902.80011526323,
+    "label_reference_radius_km": 1738.0,
+    "frame": "principal axes, DE430 lunar body-fixed frame (per label)"
+   },
+   "scaling_note": "coefficients are used as published; the field is scaled by the CR3BP lunar GM (mu) so the degree-0 term equals the CR3BP Moon point mass. GRAIL GM 4902.8001 km^3/s^2 vs CR3BP lunar GM mu*LU^3/TU^2.",
+   "GM_CR3BP_moon_km3_s2": 4902.800603706702
+  },
+  "gradient_check": {
+   "L": 50,
+   "step_reference_radii": null,
+   "cases": {
+    "mid_latitudes_random": {
+     "full_n>=0": {
+      "fd_step_reference_radii": 1e-05,
+      "max_rel_err": 1.494296402173558e-10,
+      "rms_rel_err": 6.323489954847168e-11
+     },
+     "residual_n>=2": {
+      "fd_step_reference_radii": 3e-06,
+      "max_rel_err": 1.2248139255182138e-09,
+      "rms_rel_err": 1.2185644417274563e-10
+     }
+    },
+    "lat_85deg": {
+     "full_n>=0": {
+      "fd_step_reference_radii": 1e-05,
+      "max_rel_err": 1.3650961404630862e-10,
+      "rms_rel_err": 9.682646142561477e-11
+     },
+     "residual_n>=2": {
+      "fd_step_reference_radii": 3e-06,
+      "max_rel_err": 4.5805823688514846e-10,
+      "rms_rel_err": 2.2978689427098061e-10
+     }
+    },
+    "lat_89deg": {
+     "full_n>=0": {
+      "fd_step_reference_radii": 1e-05,
+      "max_rel_err": 1.4945662230978836e-10,
+      "rms_rel_err": 9.964323295836542e-11
+     },
+     "residual_n>=2": {
+      "fd_step_reference_radii": 3e-06,
+      "max_rel_err": 2.4108430124643735e-10,
+      "rms_rel_err": 1.427400334503905e-10
+     }
+    },
+    "lat_-89deg": {
+     "full_n>=0": {
+      "fd_step_reference_radii": 1e-05,
+      "max_rel_err": 1.334777128388141e-10,
+      "rms_rel_err": 9.780051626561888e-11
+     },
+     "residual_n>=2": {
+      "fd_step_reference_radii": 3e-06,
+      "max_rel_err": 3.1905859705324734e-10,
+      "rms_rel_err": 1.748990569677727e-10
+     }
+    },
+    "north_pole_exact": {
+     "full_n>=0": {
+      "fd_step_reference_radii": 1e-05,
+      "max_rel_err": 1.013347929807137e-10,
+      "rms_rel_err": 1.0133478413874729e-10
+     },
+     "residual_n>=2": {
+      "fd_step_reference_radii": 3e-06,
+      "max_rel_err": 1.6209733493761828e-10,
+      "rms_rel_err": 1.4411729281444596e-10
+     }
+    },
+    "south_pole_exact": {
+     "full_n>=0": {
+      "fd_step_reference_radii": 3e-06,
+      "max_rel_err": 8.363473422949404e-11,
+      "rms_rel_err": 8.363472436401962e-11
+     },
+     "residual_n>=2": {
+      "fd_step_reference_radii": 3e-06,
+      "max_rel_err": 2.3100446084105884e-10,
+      "rms_rel_err": 2.0938778548584572e-10
+     }
+    }
+   }
+  }
+ },
+ "trajectory_A": {
+  "description": "24 h, 100 km altitude polar low lunar orbit (inclination 90 deg, RAAN 0, start over the selenographic anti-meridian at the equator), CR3BP rotating frame",
+  "state0": [
+   0.9926308920274713,
+   0.0,
+   0.0,
+   0.0,
+   -0.004781477627471286,
+   1.5941072635503628
+  ],
+  "duration_TU": 0.23028316235641277,
+  "duration_h": 24.0,
+  "moon_radius_range_km": [
+   1830.460252984449,
+   1844.5735822054153
+  ],
+  "altitude_range_km": [
+   92.46025298444897,
+   106.57358220541528
+  ],
+  "revolutions_approx": 12.224080555131506,
+  "reference": "direct GRAIL 50x50 (+ Sun, Earth J2, SRP), /tmp/dbg15.py (solve_ivp default RK45, rtol=1e-11, atol=1e-13)",
+  "reference_check": {
+   "saved_file": "/tmp/llo_ref.npy",
+   "saved_by": "/tmp/dbg15.py (solve_ivp default RK45, rtol=1e-11, atol=1e-13)",
+   "ic_matches": true,
+   "vs_fresh_DOP853_rtol1e-12_end_m": 0.044789014669353346,
+   "vs_fresh_DOP853_rtol1e-12_rms_m": 0.01796431261195488
+  },
+  "perturbation_size": {
+   "point_mass_moon_vs_grail50": {
+    "end_km": 46.231157297322554,
+    "rms_km": 26.58807100854894,
+    "max_km": 52.232162383092486
+   },
+   "moon_j2_only_vs_grail50": {
+    "end_km": 27.592219284294874,
+    "rms_km": 15.792650231838161,
+    "max_km": 33.90363180472491
+   }
+  },
+  "accuracy_rk4_4000": {
+   "method": "fixed-step RK4, 4,000 steps over 24 h, compared with the high-precision direct GRAIL reference",
+   "rows": [
+    {
+     "label": "Direct GRAIL 50x50",
+     "traj": "A",
+     "spec": {
+      "kind": "direct"
+     },
+     "end_m": 1.0692933496843298,
+     "rms_m": 0.5319591885709286,
+     "max_m": 1.0692933496843298,
+     "rk4_steps": 4000,
+     "propagate_s": 140.70598807400165,
+     "build_wall_s": 1.1109987099189311e-06
+    },
+    {
+     "label": "Outer cislunar residual grid L=64 (trilinear)",
+     "traj": "A",
+     "spec": {
+      "kind": "outer"
+     },
+     "end_m": 46189.344382736155,
+     "rms_m": 26565.54767694993,
+     "max_m": 52179.29270739046,
+     "rk4_steps": 4000,
+     "propagate_s": 2.538315378002153,
+     "build_wall_s": 11.837455911998404,
+     "build_s": 11.834382929002459,
+     "memory_MB_float64": 6.291456,
+     "memory_MB_float32": 3.145728,
+     "stored_dtype": "float64",
+     "nodes": 262144,
+     "spacing_km": [
+      19525.079365079382,
+      19525.079365079382,
+      7321.904761904779
+     ]
+    },
+    {
+     "label": "Nested Cartesian 32^3 trilinear",
+     "traj": "A",
+     "spec": {
+      "kind": "cart",
+      "N": 32,
+      "order": 1
+     },
+     "end_m": 53758.99847911327,
+     "rms_m": 27454.35808666877,
+     "max_m": 54733.95695208829,
+     "rk4_steps": 4000,
+     "propagate_s": 2.807600954998634,
+     "build_wall_s": 1.685723541999323,
+     "build_s": 1.6826867319978192,
+     "memory_MB_float64": 0.786432,
+     "memory_MB_float32": 0.393216,
+     "stored_dtype": "float64",
+     "nodes": 32768,
+     "nodes_inside_moon": 1328,
+     "half_width_km": 4000.0,
+     "spacing_km": 258.064516129032
+    },
+    {
+     "label": "Nested Cartesian 64^3 trilinear",
+     "traj": "A",
+     "spec": {
+      "kind": "cart",
+      "N": 64,
+      "order": 1
+     },
+     "end_m": 7428.190753715251,
+     "rms_m": 2413.269249799383,
+     "max_m": 7428.190753715251,
+     "rk4_steps": 4000,
+     "propagate_s": 2.746661529999983,
+     "build_wall_s": 12.482053141000506,
+     "build_s": 12.478919422999752,
+     "memory_MB_float64": 6.291456,
+     "memory_MB_float32": 3.145728,
+     "stored_dtype": "float64",
+     "nodes": 262144,
+     "nodes_inside_moon": 10768,
+     "half_width_km": 4000.0,
+     "spacing_km": 126.98412698412707
+    },
+    {
+     "label": "Nested Cartesian 96^3 trilinear",
+     "traj": "A",
+     "spec": {
+      "kind": "cart",
+      "N": 96,
+      "order": 1
+     },
+     "end_m": 3407.773397341762,
+     "rms_m": 1690.9447862488153,
+     "max_m": 3432.035415480457,
+     "rk4_steps": 4000,
+     "propagate_s": 2.874616633998812,
+     "build_wall_s": 39.906400168998516,
+     "build_s": 39.90271602199937,
+     "memory_MB_float64": 21.233664,
+     "memory_MB_float32": 10.616832,
+     "stored_dtype": "float64",
+     "nodes": 884736,
+     "nodes_inside_moon": 36816,
+     "half_width_km": 4000.0,
+     "spacing_km": 84.21052631578924
+    },
+    {
+     "label": "Nested Cartesian 32^3 tricubic",
+     "traj": "A",
+     "spec": {
+      "kind": "cart",
+      "N": 32,
+      "order": 3
+     },
+     "end_m": 4833.539851003478,
+     "rms_m": 6808.326154734235,
+     "max_m": 19137.26082919122,
+     "rk4_steps": 4000,
+     "propagate_s": 9.249800394998601,
+     "build_wall_s": 1.6359508969981107,
+     "build_s": 1.632948189999297,
+     "memory_MB_float64": 0.786432,
+     "memory_MB_float32": 0.393216,
+     "stored_dtype": "float64",
+     "nodes": 32768,
+     "nodes_inside_moon": 1328,
+     "half_width_km": 4000.0,
+     "spacing_km": 258.064516129032
+    },
+    {
+     "label": "Nested Cartesian 64^3 tricubic",
+     "traj": "A",
+     "spec": {
+      "kind": "cart",
+      "N": 64,
+      "order": 3
+     },
+     "end_m": 2990.3125617570913,
+     "rms_m": 2294.113504441296,
+     "max_m": 4710.996803976909,
+     "rk4_steps": 4000,
+     "propagate_s": 9.08096373599983,
+     "build_wall_s": 11.677305212000647,
+     "build_s": 11.674327332999383,
+     "memory_MB_float64": 6.291456,
+     "memory_MB_float32": 3.145728,
+     "stored_dtype": "float64",
+     "nodes": 262144,
+     "nodes_inside_moon": 10768,
+     "half_width_km": 4000.0,
+     "spacing_km": 126.98412698412707
+    },
+    {
+     "label": "Nested Cartesian 96^3 tricubic",
+     "traj": "A",
+     "spec": {
+      "kind": "cart",
+      "N": 96,
+      "order": 3
+     },
+     "end_m": 3569.3304345023666,
+     "rms_m": 1381.7397702298952,
+     "max_m": 3569.3304345023666,
+     "rk4_steps": 4000,
+     "propagate_s": 9.130209368002397,
+     "build_wall_s": 37.06482522599981,
+     "build_s": 37.06179144699854,
+     "memory_MB_float64": 21.233664,
+     "memory_MB_float32": 10.616832,
+     "stored_dtype": "float64",
+     "nodes": 884736,
+     "nodes_inside_moon": 36816,
+     "half_width_km": 4000.0,
+     "spacing_km": 84.21052631578924
+    },
+    {
+     "label": "Nested spherical (16, 45, 90) trilinear",
+     "traj": "A",
+     "spec": {
+      "kind": "sph",
+      "dims": [
+       16,
+       45,
+       90
+      ],
+      "order": 1
+     },
+     "end_m": 1247.2250284238269,
+     "rms_m": 840.5043985585376,
+     "max_m": 1323.7903529596163,
+     "rk4_steps": 4000,
+     "propagate_s": 2.93606574200021,
+     "build_wall_s": 3.2804761309998867,
+     "build_s": 3.2773711340014415,
+     "memory_MB_float64": 1.5552,
+     "memory_MB_float32": 0.7776,
+     "stored_dtype": "float64",
+     "nodes": 64800,
+     "r_max_km": 10000.0,
+     "radial_spacing_surface_km": -101.3091478643696,
+     "radial_spacing_outer_km": -2406.5012233484786,
+     "lat_spacing_deg": 4.090909090909088,
+     "lon_spacing_deg": 4.0
+    },
+    {
+     "label": "Nested spherical (32, 91, 180) trilinear",
+     "traj": "A",
+     "spec": {
+      "kind": "sph",
+      "dims": [
+       32,
+       91,
+       180
+      ],
+      "order": 1
+     },
+     "end_m": 317.2813691896325,
+     "rms_m": 226.1722522218191,
+     "max_m": 355.73344619443037,
+     "rk4_steps": 4000,
+     "propagate_s": 2.910010179002711,
+     "build_wall_s": 28.245830298001238,
+     "build_s": 28.233078814999317,
+     "memory_MB_float64": 12.57984,
+     "memory_MB_float32": 6.28992,
+     "stored_dtype": "float64",
+     "nodes": 524160,
+     "r_max_km": 10000.0,
+     "radial_spacing_surface_km": -47.58882209068793,
+     "radial_spacing_outer_km": -1329.578371419375,
+     "lat_spacing_deg": 2.0000000000000027,
+     "lon_spacing_deg": 2.0
+    },
+    {
+     "label": "Nested spherical (48, 121, 240) trilinear",
+     "traj": "A",
+     "spec": {
+      "kind": "sph",
+      "dims": [
+       48,
+       121,
+       240
+      ],
+      "order": 1
+     },
+     "end_m": 189.84908587850603,
+     "rms_m": 130.77355769241714,
+     "max_m": 206.0150300379197,
+     "rk4_steps": 4000,
+     "propagate_s": 2.954130385998724,
+     "build_wall_s": 69.5741685719986,
+     "build_s": 69.56824591899931,
+     "memory_MB_float64": 33.45408,
+     "memory_MB_float32": 16.72704,
+     "stored_dtype": "float64",
+     "nodes": 1393920,
+     "r_max_km": 10000.0,
+     "radial_spacing_surface_km": -31.098493084823076,
+     "radial_spacing_outer_km": -918.5307066304922,
+     "lat_spacing_deg": 1.4999999999999958,
+     "lon_spacing_deg": 1.5
+    },
+    {
+     "label": "Nested spherical (16, 45, 90) tricubic",
+     "traj": "A",
+     "spec": {
+      "kind": "sph",
+      "dims": [
+       16,
+       45,
+       90
+      ],
+      "order": 3
+     },
+     "end_m": 236.65478110974132,
+     "rms_m": 205.93821376365023,
+     "max_m": 430.5357025585086,
+     "rk4_steps": 4000,
+     "propagate_s": 9.326872231999005,
+     "build_wall_s": 3.2911069540023163,
+     "build_s": 3.288180454997928,
+     "memory_MB_float64": 1.5552,
+     "memory_MB_float32": 0.7776,
+     "stored_dtype": "float64",
+     "nodes": 64800,
+     "r_max_km": 10000.0,
+     "radial_spacing_surface_km": -101.3091478643696,
+     "radial_spacing_outer_km": -2406.5012233484786,
+     "lat_spacing_deg": 4.090909090909088,
+     "lon_spacing_deg": 4.0
+    },
+    {
+     "label": "Nested spherical (32, 91, 180) tricubic",
+     "traj": "A",
+     "spec": {
+      "kind": "sph",
+      "dims": [
+       32,
+       91,
+       180
+      ],
+      "order": 3
+     },
+     "end_m": 21.934166139793227,
+     "rms_m": 12.144696845369733,
+     "max_m": 26.049317606284536,
+     "rk4_steps": 4000,
+     "propagate_s": 9.201152346999152,
+     "build_wall_s": 26.76671045799958,
+     "build_s": 26.76377340000181,
+     "memory_MB_float64": 12.57984,
+     "memory_MB_float32": 6.28992,
+     "stored_dtype": "float64",
+     "nodes": 524160,
+     "r_max_km": 10000.0,
+     "radial_spacing_surface_km": -47.58882209068793,
+     "radial_spacing_outer_km": -1329.578371419375,
+     "lat_spacing_deg": 2.0000000000000027,
+     "lon_spacing_deg": 2.0
+    },
+    {
+     "label": "Nested spherical (48, 121, 240) tricubic",
+     "traj": "A",
+     "spec": {
+      "kind": "sph",
+      "dims": [
+       48,
+       121,
+       240
+      ],
+      "order": 3
+     },
+     "end_m": 11.421539269017503,
+     "rms_m": 5.602589006800503,
+     "max_m": 12.430450863780937,
+     "rk4_steps": 4000,
+     "propagate_s": 9.386687099999108,
+     "build_wall_s": 66.02155591100018,
+     "build_s": 66.01857573099915,
+     "memory_MB_float64": 33.45408,
+     "memory_MB_float32": 16.72704,
+     "stored_dtype": "float64",
+     "nodes": 1393920,
+     "r_max_km": 10000.0,
+     "radial_spacing_surface_km": -31.098493084823076,
+     "radial_spacing_outer_km": -918.5307066304922,
+     "lat_spacing_deg": 1.4999999999999958,
+     "lon_spacing_deg": 1.5
+    },
+    {
+     "label": "Nested spherical (32, 91, 180) trilinear float32",
+     "traj": "A",
+     "spec": {
+      "kind": "sph",
+      "dims": [
+       32,
+       91,
+       180
+      ],
+      "order": 1,
+      "dtype": "float32"
+     },
+     "end_m": 317.2731298772786,
+     "rms_m": 226.1685243145443,
+     "max_m": 355.7275625667194,
+     "rk4_steps": 4000,
+     "propagate_s": 3.4600324600032764,
+     "build_wall_s": 28.153768980999303,
+     "build_s": 28.145368198998767,
+     "memory_MB_float64": 12.57984,
+     "memory_MB_float32": 6.28992,
+     "stored_dtype": "float32",
+     "nodes": 524160,
+     "r_max_km": 10000.0,
+     "radial_spacing_surface_km": -47.58882209068793,
+     "radial_spacing_outer_km": -1329.578371419375,
+     "lat_spacing_deg": 2.0000000000000027,
+     "lon_spacing_deg": 2.0
+    },
+    {
+     "label": "Nested spherical (32, 91, 180) tricubic float32",
+     "traj": "A",
+     "spec": {
+      "kind": "sph",
+      "dims": [
+       32,
+       91,
+       180
+      ],
+      "order": 3,
+      "dtype": "float32"
+     },
+     "end_m": 21.942493634532585,
+     "rms_m": 12.14589404895167,
+     "max_m": 26.04757809295031,
+     "rk4_steps": 4000,
+     "propagate_s": 9.212162871001055,
+     "build_wall_s": 27.386208189996978,
+     "build_s": 27.383318969998072,
+     "memory_MB_float64": 12.57984,
+     "memory_MB_float32": 6.28992,
+     "stored_dtype": "float32",
+     "nodes": 524160,
+     "r_max_km": 10000.0,
+     "radial_spacing_surface_km": -47.58882209068793,
+     "radial_spacing_outer_km": -1329.578371419375,
+     "lat_spacing_deg": 2.0000000000000027,
+     "lon_spacing_deg": 2.0
+    },
+    {
+     "label": "Nested spherical (48, 121, 240) trilinear float32",
+     "traj": "A",
+     "spec": {
+      "kind": "sph",
+      "dims": [
+       48,
+       121,
+       240
+      ],
+      "order": 1,
+      "dtype": "float32"
+     },
+     "end_m": 189.85157531024632,
+     "rms_m": 130.77457620252423,
+     "max_m": 206.01687310263594,
+     "rk4_steps": 4000,
+     "propagate_s": 3.026110784998309,
+     "build_wall_s": 70.4215820740028,
+     "build_s": 70.41619599100159,
+     "memory_MB_float64": 33.45408,
+     "memory_MB_float32": 16.72704,
+     "stored_dtype": "float32",
+     "nodes": 1393920,
+     "r_max_km": 10000.0,
+     "radial_spacing_surface_km": -31.098493084823076,
+     "radial_spacing_outer_km": -918.5307066304922,
+     "lat_spacing_deg": 1.4999999999999958,
+     "lon_spacing_deg": 1.5
+    },
+    {
+     "label": "Nested spherical (48, 121, 240) tricubic float32",
+     "traj": "A",
+     "spec": {
+      "kind": "sph",
+      "dims": [
+       48,
+       121,
+       240
+      ],
+      "order": 3,
+      "dtype": "float32"
+     },
+     "end_m": 11.418224964486443,
+     "rms_m": 5.601963881894577,
+     "max_m": 12.427397074268429,
+     "rk4_steps": 4000,
+     "propagate_s": 9.175778220000211,
+     "build_wall_s": 65.75576583399743,
+     "build_s": 65.75285630899816,
+     "memory_MB_float64": 33.45408,
+     "memory_MB_float32": 16.72704,
+     "stored_dtype": "float32",
+     "nodes": 1393920,
+     "r_max_km": 10000.0,
+     "radial_spacing_surface_km": -31.098493084823076,
+     "radial_spacing_outer_km": -918.5307066304922,
+     "lat_spacing_deg": 1.4999999999999958,
+     "lon_spacing_deg": 1.5
+    }
+   ]
+  },
+  "direct_rk4_step_convergence": [
+   {
+    "steps": 2000,
+    "end_m": 25.844784789505617,
+    "rms_m": 12.450884758543637,
+    "max_m": 25.844784789505617
+   },
+   {
+    "steps": 4000,
+    "end_m": 1.0692933496843298,
+    "rms_m": 0.5319591885709286,
+    "max_m": 1.0692933496843298
+   },
+   {
+    "steps": 8000,
+    "end_m": 0.09027779329138372,
+    "rms_m": 0.04149486894389052,
+    "max_m": 0.09027779329138372
+   }
+  ]
+ },
+ "trajectory_B": {
+  "description": "low-altitude lunar flyby: Moon-centred ellipse started at 30,000 km apoapsis (Earth side perilune), inclination 60 deg, RAAN 30 deg; propagated for one two-body period",
+  "design_perilune_radius_km": 2240.0,
+  "state0": [
+   1.055437245080367,
+   0.039021852237252845,
+   -1.6554244100804995e-17,
+   0.0022503674991280545,
+   -0.0038977508441912223,
+   0.12738015967235178
+  ],
+  "duration_TU": 0.489501189392228,
+  "duration_h": 51.01557762712529,
+  "perilune_radius_km": 1912.783497059138,
+  "perilune_altitude_km": 174.78349705913797,
+  "perilune_time_h": 25.788374490511835,
+  "start_moon_distance_km": 29999.99999999996,
+  "end_moon_distance_km": 30418.836142866054,
+  "r_max_crossing_times_h": [
+   23.084548876274194,
+   28.479446210342694
+  ],
+  "time_inside_r_max_h": 5.3948973340684985,
+  "reference": "direct GRAIL 50x50, scipy DOP853 rtol=1e-12 atol=1e-14",
+  "handoff": {
+   "r_max_km": 10000.0,
+   "samples": 5000,
+   "grail_n>=3_residual_rms_mGal": 0.0045674035551234666,
+   "grail_n>=3_residual_max_mGal": 0.00967736763750658,
+   "grail_n>=2_residual_rms_mGal": 0.05591505121797591,
+   "moon_point_mass_mGal": 4902.800603706702,
+   "n>=3_over_point_mass_rms": 9.315907221824068e-07,
+   "note": "the nested field hands off to the analytical GRAIL field truncated at degree 8 outside r_max, so the residual left out at the handoff is the n > 8 part",
+   "grail_n>8_residual_rms_mGal": 9.658644684660818e-08,
+   "grail_n>8_residual_max_mGal": 2.426784389292233e-07,
+   "nested_minus_direct_residual_along_flyby_max_mGal_in_blend_shell_9-10Mm": 0.001480456752559496,
+   "nested_minus_direct_residual_along_flyby_max_mGal_outside_10Mm": 9.834861070424997e-08,
+   "nested_minus_direct_residual_along_flyby_rms_mGal_inside_9Mm": 0.015666539072564118
+  },
+  "accuracy_rk4_8000": {
+   "method": "fixed-step RK4, 8,000 steps over the pass, vs direct GRAIL DOP853 reference",
+   "rows": [
+    {
+     "label": "Direct GRAIL 50x50",
+     "traj": "B",
+     "spec": {
+      "kind": "direct"
+     },
+     "end_m": 0.28630483420453967,
+     "rms_m": 0.14554567864112763,
+     "max_m": 0.28630483420453967,
+     "rk4_steps": 8000,
+     "propagate_s": 276.3951806469995,
+     "build_wall_s": 9.600007615517825e-07
+    },
+    {
+     "label": "Nested spherical (16, 45, 90) trilinear",
+     "traj": "B",
+     "spec": {
+      "kind": "sph",
+      "dims": [
+       16,
+       45,
+       90
+      ],
+      "order": 1
+     },
+     "end_m": 320.0209481988763,
+     "rms_m": 106.18295454429393,
+     "max_m": 320.0209481988763,
+     "rk4_steps": 8000,
+     "propagate_s": 16.266807038999104,
+     "build_wall_s": 3.391699381998478,
+     "build_s": 3.388612628001283,
+     "memory_MB_float64": 1.5552,
+     "memory_MB_float32": 0.7776,
+     "stored_dtype": "float64",
+     "nodes": 64800,
+     "r_max_km": 10000.0,
+     "radial_spacing_surface_km": -101.3091478643696,
+     "radial_spacing_outer_km": -2406.5012233484786,
+     "lat_spacing_deg": 4.090909090909088,
+     "lon_spacing_deg": 4.0
+    },
+    {
+     "label": "Nested spherical (32, 91, 180) trilinear",
+     "traj": "B",
+     "spec": {
+      "kind": "sph",
+      "dims": [
+       32,
+       91,
+       180
+      ],
+      "order": 1
+     },
+     "end_m": 20.080540891117654,
+     "rms_m": 10.754780303994306,
+     "max_m": 20.080540891117654,
+     "rk4_steps": 8000,
+     "propagate_s": 16.12039827099943,
+     "build_wall_s": 25.997063719001744,
+     "build_s": 25.99396211200292,
+     "memory_MB_float64": 12.57984,
+     "memory_MB_float32": 6.28992,
+     "stored_dtype": "float64",
+     "nodes": 524160,
+     "r_max_km": 10000.0,
+     "radial_spacing_surface_km": -47.58882209068793,
+     "radial_spacing_outer_km": -1329.578371419375,
+     "lat_spacing_deg": 2.0000000000000027,
+     "lon_spacing_deg": 2.0
+    },
+    {
+     "label": "Nested spherical (48, 121, 240) trilinear",
+     "traj": "B",
+     "spec": {
+      "kind": "sph",
+      "dims": [
+       48,
+       121,
+       240
+      ],
+      "order": 1
+     },
+     "end_m": 24.338187406598493,
+     "rms_m": 11.748945485532188,
+     "max_m": 24.338187406598493,
+     "rk4_steps": 8000,
+     "propagate_s": 17.16867862500294,
+     "build_wall_s": 70.28471252099916,
+     "build_s": 70.27470381500098,
+     "memory_MB_float64": 33.45408,
+     "memory_MB_float32": 16.72704,
+     "stored_dtype": "float64",
+     "nodes": 1393920,
+     "r_max_km": 10000.0,
+     "radial_spacing_surface_km": -31.098493084823076,
+     "radial_spacing_outer_km": -918.5307066304922,
+     "lat_spacing_deg": 1.4999999999999958,
+     "lon_spacing_deg": 1.5
+    },
+    {
+     "label": "Nested spherical (16, 45, 90) tricubic",
+     "traj": "B",
+     "spec": {
+      "kind": "sph",
+      "dims": [
+       16,
+       45,
+       90
+      ],
+      "order": 3
+     },
+     "end_m": 118.22643799874618,
+     "rms_m": 46.06742058120429,
+     "max_m": 118.22643799874618,
+     "rk4_steps": 8000,
+     "propagate_s": 17.789784295000572,
+     "build_wall_s": 3.1479404239980795,
+     "build_s": 3.1450768130016513,
+     "memory_MB_float64": 1.5552,
+     "memory_MB_float32": 0.7776,
+     "stored_dtype": "float64",
+     "nodes": 64800,
+     "r_max_km": 10000.0,
+     "radial_spacing_surface_km": -101.3091478643696,
+     "radial_spacing_outer_km": -2406.5012233484786,
+     "lat_spacing_deg": 4.090909090909088,
+     "lon_spacing_deg": 4.0
+    },
+    {
+     "label": "Nested spherical (32, 91, 180) tricubic",
+     "traj": "B",
+     "spec": {
+      "kind": "sph",
+      "dims": [
+       32,
+       91,
+       180
+      ],
+      "order": 3
+     },
+     "end_m": 9.055139165234356,
+     "rms_m": 4.294176844105509,
+     "max_m": 9.055139165234356,
+     "rk4_steps": 8000,
+     "propagate_s": 17.230983376997756,
+     "build_wall_s": 25.231285965001007,
+     "build_s": 25.22816971899738,
+     "memory_MB_float64": 12.57984,
+     "memory_MB_float32": 6.28992,
+     "stored_dtype": "float64",
+     "nodes": 524160,
+     "r_max_km": 10000.0,
+     "radial_spacing_surface_km": -47.58882209068793,
+     "radial_spacing_outer_km": -1329.578371419375,
+     "lat_spacing_deg": 2.0000000000000027,
+     "lon_spacing_deg": 2.0
+    },
+    {
+     "label": "Nested spherical (48, 121, 240) tricubic",
+     "traj": "B",
+     "spec": {
+      "kind": "sph",
+      "dims": [
+       48,
+       121,
+       240
+      ],
+      "order": 3
+     },
+     "end_m": 3.1025012394776623,
+     "rms_m": 1.452979924985998,
+     "max_m": 3.1025012394776623,
+     "rk4_steps": 8000,
+     "propagate_s": 17.529069520998746,
+     "build_wall_s": 67.13201228400067,
+     "build_s": 67.12902749299974,
+     "memory_MB_float64": 33.45408,
+     "memory_MB_float32": 16.72704,
+     "stored_dtype": "float64",
+     "nodes": 1393920,
+     "r_max_km": 10000.0,
+     "radial_spacing_surface_km": -31.098493084823076,
+     "radial_spacing_outer_km": -918.5307066304922,
+     "lat_spacing_deg": 1.4999999999999958,
+     "lon_spacing_deg": 1.5
+    },
+    {
+     "label": "Outer cislunar residual grid L=64 (trilinear)",
+     "traj": "B",
+     "spec": {
+      "kind": "outer"
+     },
+     "end_m": 3892.1750964171374,
+     "rms_m": 1965.5288486846825,
+     "max_m": 3892.1750964171374,
+     "rk4_steps": 8000,
+     "propagate_s": 4.879653101001168,
+     "build_wall_s": 11.813271756000177,
+     "build_s": 11.810129933001008,
+     "memory_MB_float64": 6.291456,
+     "memory_MB_float32": 3.145728,
+     "stored_dtype": "float64",
+     "nodes": 262144,
+     "spacing_km": [
+      19525.079365079382,
+      19525.079365079382,
+      7321.904761904779
+     ]
+    }
+   ]
+  }
+ },
+ "trajectory_C": {
+  "description": "Part 3 Earth-Moon L2 southern halo, one period (14.702 d)",
+  "state0": [
+   1.1769545000945436,
+   0.0,
+   -0.06,
+   0.0,
+   -0.1737283241978403,
+   0.0
+  ],
+  "period_TU": 3.3855427265563938,
+  "moon_distance_range_km": [
+   57525.62553567445,
+   245701.18250196488
+  ],
+  "part3_moon_j2": 0.0002027,
+  "grail_moon_j2": 0.00020322356087099962,
+  "grail50_vs_part3_moon_j2_model": {
+   "end_km": 0.17225737614474831,
+   "rms_km": 0.06692023281265912,
+   "max_km": 0.17225737614474831,
+   "end_m": 172.25737614474832,
+   "rms_m": 66.92023281265912
+  },
+  "direct_grail_rk4_integrator_floor_rms_km": 8.613927269227955e-06,
+  "rk4_steps": 1078,
+  "rows": [
+   {
+    "model": "v4a direct, Part 3 Moon-J2 model",
+    "reference": "same model DOP853",
+    "rk45_rms_km": 4.1969165619607573e-07,
+    "rk4_rms_km": 8.61829172295288e-06
+   },
+   {
+    "model": "Part 3 winning split, L=64 residual grid (J2 in core, analytic Sun/SRP)",
+    "reference": "Part 3 perturbed model DOP853",
+    "rk45_rms_km": 34009.25615686229,
+    "rk4_rms_km": 33940.419174508126,
+    "memory_MB_float64": 6.291456
+   },
+   {
+    "model": "v4a outer cislunar L=64 residual grid storing GRAIL n>=2 (+centrifugal)",
+    "reference": "direct GRAIL 50x50 DOP853",
+    "rk45_rms_km": 0.07009067078339176,
+    "rk4_rms_km": 0.014275400137432415,
+    "rk4_end_km": 0.03585803921068091,
+    "memory_MB_float64": 6.291456
+   },
+   {
+    "model": "v4a nested spherical (32, 91, 180) trilinear + analytical GRAIL degree 8 outside 10,000 km",
+    "reference": "direct GRAIL 50x50 DOP853",
+    "rk45_rms_km": 0.05626638003773182,
+    "rk4_rms_km": 8.613927269227955e-06,
+    "rk4_end_km": 2.3491687208226965e-05
+   },
+   {
+    "model": "v4a nested spherical (32, 91, 180) tricubic + analytical GRAIL degree 8 outside 10,000 km",
+    "reference": "direct GRAIL 50x50 DOP853",
+    "rk45_rms_km": 0.05626638003773182,
+    "rk4_rms_km": 8.613927269227955e-06,
+    "rk4_end_km": 2.3491687208226965e-05
+   }
+  ]
+ },
+ "runtime": {
+  "units": "ms per 100 RK4 steps (best of 3 after warm-up), vectorised NumPy over M spacecraft in ~100 km LLO",
+  "grid": "nested spherical (32, 91, 180), r_max 10,000 km; Cartesian 64^3",
+  "rows": {
+   "direct_grail_L20": [
+    {
+     "M": 1,
+     "ms_per_100_rk4_steps": 705.9091519913636
+    },
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 1195.5703520070529
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 3090.929719983251
+    }
+   ],
+   "direct_grail_L30": [
+    {
+     "M": 1,
+     "ms_per_100_rk4_steps": 1372.4258599977475
+    },
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 2400.8940079947934
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 6852.45502001635
+    }
+   ],
+   "direct_grail_L50": [
+    {
+     "M": 1,
+     "ms_per_100_rk4_steps": 3354.2393320094557
+    },
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 6039.334860004601
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 19932.840380024572
+    }
+   ],
+   "nested_spherical_order1": [
+    {
+     "M": 1,
+     "ms_per_100_rk4_steps": 72.4440400081221
+    },
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 100.90334800770508
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 199.11780398979317
+    }
+   ],
+   "nested_spherical_order3": [
+    {
+     "M": 1,
+     "ms_per_100_rk4_steps": 226.09286798979156
+    },
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 368.9607519918354
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 879.0578040061519
+    }
+   ],
+   "nested_cartesian_N64_order1": [
+    {
+     "M": 1,
+     "ms_per_100_rk4_steps": 67.20999600656796
+    },
+    {
+     "M": 200,
+     "ms_per_100_rk4_steps": 96.10807600256521
+    },
+    {
+     "M": 1000,
+     "ms_per_100_rk4_steps": 176.38452400569804
+    }
+   ]
+  },
+  "speedups": {
+   "nested_spherical_order1_vs_direct_grail_L20": [
+    {
+     "M": 1,
+     "speedup": 9.744199135114776
+    },
+    {
+     "M": 200,
+     "speedup": 11.84866880646773
+    },
+    {
+     "M": 1000,
+     "speedup": 15.523120775988934
+    }
+   ],
+   "nested_spherical_order1_vs_direct_grail_L30": [
+    {
+     "M": 1,
+     "speedup": 18.94463450470014
+    },
+    {
+     "M": 200,
+     "speedup": 23.79399747777902
+    },
+    {
+     "M": 1000,
+     "speedup": 34.41407489793132
+    }
+   ],
+   "nested_spherical_order1_vs_direct_grail_L50": [
+    {
+     "M": 1,
+     "speedup": 46.301108160635344
+    },
+    {
+     "M": 200,
+     "speedup": 59.85267069179341
+    },
+    {
+     "M": 1000,
+     "speedup": 100.10576643887823
+    }
+   ],
+   "nested_spherical_order3_vs_direct_grail_L20": [
+    {
+     "M": 1,
+     "speedup": 3.1222088439483042
+    },
+    {
+     "M": 200,
+     "speedup": 3.240372710519381
+    },
+    {
+     "M": 1000,
+     "speedup": 3.5161848355101113
+    }
+   ],
+   "nested_spherical_order3_vs_direct_grail_L30": [
+    {
+     "M": 1,
+     "speedup": 6.0701864335663815
+    },
+    {
+     "M": 200,
+     "speedup": 6.507179950803878
+    },
+    {
+     "M": 1000,
+     "speedup": 7.795226876762242
+    }
+   ],
+   "nested_spherical_order3_vs_direct_grail_L50": [
+    {
+     "M": 1,
+     "speedup": 14.83567067741785
+    },
+    {
+     "M": 200,
+     "speedup": 16.36850214393059
+    },
+    {
+     "M": 1000,
+     "speedup": 22.675232833590858
+    }
+   ],
+   "nested_cartesian_N64_order1_vs_direct_grail_L20": [
+    {
+     "M": 1,
+     "speedup": 10.503038148110885
+    },
+    {
+     "M": 200,
+     "speedup": 12.439853150063497
+    },
+    {
+     "M": 1000,
+     "speedup": 17.523814730386434
+    }
+   ],
+   "nested_cartesian_N64_order1_vs_direct_grail_L30": [
+    {
+     "M": 1,
+     "speedup": 20.419966397016747
+    },
+    {
+     "M": 200,
+     "speedup": 24.981188968247697
+    },
+    {
+     "M": 1000,
+     "speedup": 38.84952525537322
+    }
+   ],
+   "nested_cartesian_N64_order1_vs_direct_grail_L50": [
+    {
+     "M": 1,
+     "speedup": 49.90685212481889
+    },
+    {
+     "M": 200,
+     "speedup": 62.8389945070111
+    },
+    {
+     "M": 1000,
+     "speedup": 113.00787578949188
+    }
+   ]
+  }
+ },
+ "total_seconds": 1376.3396352320015
+}
